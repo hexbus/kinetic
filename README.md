@@ -29,9 +29,9 @@ I was watching somebody play [OxyD Magnum](https://youtu.be/Y5vDmzpOvLc) and got
 
 ## Want to try it?
 
-[Download the 150-room source and objects](https://github.com/hexbus/kinetic/archive/refs/heads/main.zip) · [Player’s guide](Manuals/Player.pdf) · [Build instructions](Start.txt)
+[Download KINETIC8.bin (150 rooms)](https://github.com/hexbus/kinetic/releases/download/v0.2.0/KINETIC8.bin) · [Player’s guide](Manuals/Player.pdf) · [Source and objects](https://github.com/hexbus/kinetic/archive/refs/heads/main.zip) · [Build instructions](Start.txt)
 
-Unzip the download and run `py pack.py` on Windows or `python3 pack.py` on other systems. Save any old **KINETIC8.bin** first. Load the new one as a non-inverted, bank-switched cartridge on a TI-99/4A or in JS99’er. You’ll need the **F18A** enabled. No 32K expansion is needed to play.
+Load **KINETIC8.bin** as a non-inverted, bank-switched cartridge on the TI or in JS99’er with the **F18A** enabled. You won’t need the 32K expansion. To check your copy, tap **S** at room 1. You should see **150**. If you see **120**, grab the cartridge above.
 
 Select **KINETIC** from the TI menu. Use joystick 1 or **E, S, D and X** to bump a question mark and find its mate. Let go of the stick and you’ll see why I put the brakes on **Fire** and **Space**! **R** starts the room over.
 
@@ -65,7 +65,7 @@ Tap **F** on the title screen for the next set. After Riker you’re back at roo
   <img src="Manuals/screens/rift-118.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Room 118, Quartet, with four green marbles controlled by one joystick">
 </p>
 
-In **Manifold** I’ve finally got the pipe connected. In **Quartet** I’ve got four marbles and one joystick. [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.1.0/Kinetic-Rift.mp4).
+In **Manifold** I’ve finally got the pipe connected. In **Quartet** I’ve got four marbles and one joystick. [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.2.0/Kinetic-Rift.mp4).
 
 <p align="center">
   <img src="Manuals/screens/room-121.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Star Ferry with the purple spiral leading to the other screen">
@@ -83,7 +83,7 @@ Every room in **Riker** has three screens. Bump a question mark in **First Conta
 
 ## Can I assemble it on the TI?
 
-I used TI’s Editor/Assembler in JS99’er for all 31 modules, including the F18A code. The cartridge matched my cross-assembled version byte for byte. I ran all 150 rooms with scripted controls. I still need to try it on a real TI.
+I used TI’s Editor/Assembler in JS99’er for all 31 modules, including the F18A code. The cartridge matched my cross-assembled version byte for byte. Kinetic runs on my TI, too. I tested all 150 rooms with scripted controls in JS99’er.
 
 [Source guide](Manuals/Source.pdf) · [Assembly source](Source) · [Four TI disks](Disks) · [Room maps](Maps)
 
