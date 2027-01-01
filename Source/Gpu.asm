@@ -31,7 +31,7 @@ GRET   EQU  >0C00   F18A return
 * >2400..>37FF  shared GPU program, low part
 * >3800..>39FF  board and room parameters
 * >3A00..>3BFF  visible tiles and beam traces
-* >3C00..>3D5F  fog map or second screen
+* >3C00..>3D5F  second screen
 * >3D60..>3FFF  shared GPU program, high part
 * >4000..>47FF  GPU RAM, animation frames then stack
 *
@@ -76,6 +76,8 @@ PARKX  EQU  >39E0
 PARKY  EQU  >39E2
 INK    EQU  >39E8
 PAD    EQU  >39EA
+* One bit per screen in each byte of the 176-byte light map.
+LIGHT  EQU  >1F50
 FOG    EQU  >1EC8
 CENTRE EQU  >1ECA
 CX     EQU  >1ECC
@@ -115,9 +117,10 @@ ZERO   CLR  *R1+
        MOV  @>39FE,R0
        CI   R0,>4C54
        JNE  VISIBL
-       SETO @FOG
-       LI   R2,>3C00
-       LI   R1,176
+       LI   R0,>0100
+       MOV  R0,@FOG
+       LI   R2,LIGHT
+       LI   R1,88
 UNSEEN CLR  *R2+
        DEC  R1
        JNE  UNSEEN
@@ -231,7 +234,7 @@ READY  EQU  $
        COPY "DSK3.BONUS"
 DBGTXT EQU  $
        COPY "DSK3.DEBUG"
-* Second code region follows the alternate room / fog map.
+* Second code region follows the alternate room.
        AORG >3D60
        COPY "DSK3.GREENS"
        END

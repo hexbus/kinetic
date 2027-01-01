@@ -490,7 +490,7 @@ def intro(rooms):
   return a
  a=make(False)+make(True)
  for i,r in enumerate(rooms,1):
-  for ch in (('RIFT ' if i>110 else 'BONUS ' if i>100 else '')+f"{i:02}  {r['name']}").center(32):
+  for ch in (('NOELLE ' if i>130 else 'ARCTURUS ' if i>120 else 'RIFT ' if i>110 else 'BONUS ' if i>100 else '')+f"{i:02}  {r['name']}").center(32):
    a.append(put(glyph(ch).point(lambda x:5 if x else 0),6 if ch!=' ' else 0))
  print('Title patterns',len(patterns))
  assert len(patterns)<=256

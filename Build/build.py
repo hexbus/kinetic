@@ -34,7 +34,7 @@ os.chdir(base)
 bundle=not (base/'asm').is_dir()
 maps=base.parent/'Maps' if bundle else base
 originals=base.parent/'Source' if bundle else base/'asm'
-out=base/'Output' if bundle else base.parents[1]/'output/kinetic-120'
+out=base/'Output' if bundle else base.parents[1]/'output/kinetic-140'
 out.mkdir(parents=True,exist_ok=True)
 source=out/'Source'
 source.mkdir(exist_ok=True)
@@ -137,7 +137,10 @@ def room(r,i):
  data+=art.text(f'{i:3}  '+r['name'].ljust(17)+'PAIRS 0/'+str(need))
  data+=art.text(' MAGNET REVERSED   MATCH CORES' if ids['*']==41 else ' MATCH CORES WITH THE SAME MARK')
  data+=struct.pack('>8H',*pos('@'),need,ptr('G'),ptr('X'),ptr('E'),*pos('A' if 'A' in s else '*'))
- data+=struct.pack('>8H',*pos('P'),*pos('Q'),ptr('A'),int(len(pages)==2),s.count(':'),2 if '&' in s else int('W' in s))
+ # Tile 44 is the blue door in the early art and a lamp in later sets.
+ # Use a spiral for those sets. Keep the original two-screen flag in room 2.
+ page_mode=(1 if r['tiles']<=4 else 2) if len(pages)==2 else 0
+ data+=struct.pack('>8H',*pos('P'),*pos('Q'),ptr('A'),page_mode,s.count(':'),2 if '&' in s else int('W' in s))
  data+=art.text(' '+r['hint'])
  bridges=[0x3800+j*2 for j,c in enumerate(s) if c==':']
  assert len(bridges)<=16
@@ -147,11 +150,13 @@ def room(r,i):
  if r['tiles']==13:
   data[480:484]=struct.pack('>HH',ptr('p'),s.count('t')+s.count('O'))
  if r.get('fog'):
-  assert len(pages)==1 and len(bridges)<16 and '&' not in s
+  assert len(bridges)<16 and '&' not in s
+  # >1F50 starts the two-page light map. Leave room for 24 panel pointers.
+  if r['tiles']==14:assert s.count('!')<=24 and 'g' not in s
   data[-2:]=b'LT'
  assert len(data)==512
  return data+secondary
-rooms=json.loads((maps/'rooms.json').read_text())+json.loads((maps/'bonus.json').read_text())+json.loads((maps/'rift.json').read_text())
+rooms=json.loads((maps/'rooms.json').read_text())+json.loads((maps/'bonus.json').read_text())+json.loads((maps/'rift.json').read_text())+json.loads((maps/'arcturus.json').read_text())+json.loads((maps/'noelle.json').read_text())
 (out/'debug.bin').write_bytes(art.text('GPU 0000  X 0000  Y 0000  H 0000'))
 (out/'ready.bin').write_bytes(art.text(' EXIT ONLINE    ROLL TO GREEN >'))
 (out/'clear.bin').write_bytes(art.text('       CHAMBER COMPLETE !'))
@@ -171,16 +176,20 @@ assert len(startup)<=0x4000-0x2400
 # Fit 15 room records in each 8K bank after the common startup stub.
 def words(name,values):
  return ''.join((name if i==0 else '      ')+' data '+','.join('>'+format(x,'04x') for x in values[i:i+8])+'\n' for i in range(0,len(values),8))
-assert len(rooms)==120 and all(r['tiles'] in range(1,15) for r in rooms)
+assert len(rooms)==140 and all(r['tiles'] in range(1,15) for r in rooms)
 records=[room(r,i+1) for i,r in enumerate(rooms)]
 packed=[bytearray()]
 banks=[];offsets=[]
-for data in records:
- if len(packed[-1])+len(data)>8128:packed.append(bytearray())
- banks.append(0x6020+2*(len(packed)-1))
+for number,data in enumerate(records,1):
+ # Each challenge set starts in its own editable bank.
+ if number in (121,131) or len(packed[-1])+len(data)>8128:packed.append(bytearray())
+ # Banks 24 and 25 are tile sets. Continue the room records at 26.
+ bank=15+len(packed)
+ if bank>=24:bank+=2
+ banks.append(0x6000+2*bank)
  offsets.append(0x6040+len(packed[-1]))
  packed[-1]+=data
-assert len(packed)==8
+assert len(packed)==10
 theme_banks=[None,1,2,*range(6,16),24,25]
 directory=words('levels',[0x6000+2*theme_banks[r['tiles']] for r in rooms])
 directory+=words('banks',banks)+words('offset',offsets)+words('pages',[len(d)-512 for d in records])
@@ -192,17 +201,17 @@ host=assemble('host')
 assert len(host)<=8192
 print('Host / shared GPU low / high bytes',len(host),len(gpu[:low_size].rstrip(bytes(1))),len(high))
 splash,menus=art.intro(rooms)
-# Each supplemental disk holds eight independent, editable DATA modules.
+# The last asset disk also holds Arcturus and Noelle.
 # Bank 3 is built from the GPU object and the animation data on DSK3.
 data_file('anim',(out/'anim.bin').read_bytes())
 volumes=[out/('Assets'+str(i)) for i in range(1,4)]
 for volume in volumes:volume.mkdir(exist_ok=True)
 banks=[host.ljust(8192,b'\0')]
-for chunk in [art.tiles(1),art.tiles(2),startup+high,splash,menus,*map(art.tiles,range(3,13))]+packed+[art.tiles(13),art.tiles(14)]:
+for chunk in [art.tiles(1),art.tiles(2),startup+high,splash,menus,*map(art.tiles,range(3,13))]+packed[:8]+[art.tiles(13),art.tiles(14)]+packed[8:]:
  assert len(chunk)<=8128
  bank=len(banks)
  if bank!=3:
-  disk=(bank-1-int(bank>3))//8
+  disk=min(2,(bank-1-int(bank>3))//8)
   data_file(f'Bank{bank:02}',chunk,volumes[disk])
  banks.append(host[:64]+bytes(chunk).ljust(8128,b'\0'))
 while len(banks)&(len(banks)-1):banks.append(banks[0])

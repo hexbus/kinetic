@@ -66,14 +66,14 @@ def cartridge(folder):
     # The low part is always padded up to the board address at >3800.
     payload = gpu[:0x1400] + anim + gpu[0x1960:]
     banks = [host.ljust(8192, bytes(1))]
-    for bank in range(1, 26):
+    for bank in range(1, 28):
         if bank == 3:
             data = payload
         else:
             data = read_object(folder/f'BANK{bank:02}.obj', 0x6040, 8128)
         # Every bank contains the same TI startup header and jump to bank 0.
         banks.append(host[:64] + data.ljust(8128, bytes(1)))
-    return b''.join(banks + [banks[0]] * 6)
+    return b''.join(banks + [banks[0]] * (32 - len(banks)))
 
 if __name__ == '__main__':
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent/'Objects'

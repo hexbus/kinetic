@@ -18,7 +18,7 @@ code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 Reserved.
 -->
 
-<div class="kicker">TI-99/4A &nbsp; / &nbsp; F18A &nbsp; / &nbsp; 120 ROOMS</div>
+<div class="kicker">TI-99/4A &nbsp; / &nbsp; F18A &nbsp; / &nbsp; 140 ROOMS</div>
 
 # Kinetic player’s guide
 
@@ -115,7 +115,7 @@ I tried to give you a chance to play with each new gadget before you’d need tw
 
 <div class="next kicker">KINETIC &nbsp; / &nbsp; BONUS AND RIFT</div>
 
-## What happened to the other 20 rooms?
+## How do I get to the other 40 rooms?
 
 I left the ending at room 100. From **First Light** on the title screen, tap **F** once for **Bonus** or twice for **Rift**, then press **Fire**. Each set has its own finish. If you’ve already picked a room, **F** takes you to the beginning of the next set and eventually back to room 1.
 
@@ -137,4 +137,32 @@ The arrows in **Gradient** point downhill. Let go of the stick on one and see wh
 
 **Why won’t my silver marble move?** Starting with **Cue Ball**, you have to sink the little green marbles first. One joystick moves all of them. Try going right in **Split**. The top one drops in its pocket and stays there. Now go left for the other one. By **Quartet** you’re steering four at once. Be ready to brake when you get control of the silver one again.
 
-> **Coming back later?** Jot down the room number. You can pick it again at the title screen. To go straight from room 1 to room 120, tap left once. Good luck!
+> **Coming back later?** Jot down the room number. You can pick it again at the title screen. To jump from room 1 to room 140, tap left once.
+
+<div class="next kicker">KINETIC &nbsp; / &nbsp; ARCTURUS AND NOELLE</div>
+
+## What did I do with the last 48K?
+
+Well, I used 16K of it! I liked having to go back through that door in room 2, so I put six two-screen puzzles in each of these sets. If you get stuck, hit **M** and try another one. **R** starts both sides of a room over.
+
+### Arcturus · 121–130
+
+From **First Light**, tap **F** three times and hit Fire. You’ll start in **Star Ferry**.
+
+<div class="shots challenge"><img width="48%" src="screens/room-121.png" alt="Star Ferry with a coin above the marble and a spiral on the right"><img width="48%" src="screens/room-128.png" alt="Bank Shot with two boulders and two rings"></div>
+
+See that purple spiral on the right? Find the coin, open the lock and bump a question mark before you go through. The TI remembers the one you picked. In **Borrowed Time**, try taking something back with you.
+
+**Bank Shot** had me thinking about how to stop the rocks. See the little brown block to the right of the top one? Knock the rock into it. Now get above the rock. I’ll let you figure out the rest.
+
+### Noelle · 131–140
+
+Tap **F** four times from room 1. If you’re already in Arcturus, once will do it.
+
+<div class="shots challenge"><img width="48%" src="screens/room-131-east.png" alt="Part of the second screen uncovered in Night Shift"><img width="48%" src="screens/light-wave.png" alt="A glass bridge breaking up behind the marble in Lights Out"></div>
+
+In **Night Shift** I’ve given you a little bit of light around the marble. Take a look around and come back through the spiral. See how much of the first screen you can still see?
+
+**Lights Out** is the one I’d try with the sound up. When you hear that first crack, you might want to let go of the brake! If you fall, the glass comes back and you can still see where you’ve been.
+
+**Last Call** gave me a few fits. Count the bridges before you head across. I gave you just enough.

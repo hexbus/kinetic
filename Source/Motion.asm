@@ -323,7 +323,14 @@ SWAP   MOV  *R1,R0
        MOV  R0,*R2+
        DEC  R4
        JNE  SWAP
-       LI   R1,FIRST
+* Keep explored tiles on both sides. The star lights both boards.
+       MOV  @FOG,R0
+       JEQ  LITALL
+       LI   R1,>0300
+       XOR  R1,R0
+       MOV  R0,@FOG
+       CLR  @CENTRE
+LITALL LI   R1,FIRST
        LI   R2,>0400
 RELOC  MOV  *R1,R0
        JEQ  EMPTY

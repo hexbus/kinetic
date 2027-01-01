@@ -172,4 +172,4 @@ for(const s of scenes){
 }
 const table=Buffer.alloc(scenes.length*2);
 scenes.forEach((s,i)=>table.writeUInt16BE(s.addr+table.length,i*2));
-fs.writeFileSync(process.argv[2]||path.join(__dirname,'../../output/kinetic-120/sound.bin'),Buffer.concat([table,Buffer.from(score)]));
+fs.writeFileSync(process.argv[2]||path.join(__dirname,'../../output/kinetic-140/sound.bin'),Buffer.concat([table,Buffer.from(score)]));

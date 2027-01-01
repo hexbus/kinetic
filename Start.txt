@@ -1,12 +1,12 @@
 KINETIC   TI-99/4A + F18A   (c) 2026 GitHub.com/hexbus
 
 I started out wondering how much of a marble game I could get the F18A
-to do for me. Two rooms turned into 120 and the whole thing still fits
+to do for me. Two rooms turned into 140 and the whole thing still fits
 in a 256K cartridge!
 
 How do I play it?
 
-Unzip this file. I've included the 27 assembled object files, so if you
+Unzip this file. I've included the 29 assembled object files, so if you
 have Python 3 you can make the cartridge without assembling anything.
 From the folder where you found this file, run py pack.py on Windows or
 python3 pack.py on other systems. Save any old KINETIC8.bin first.
@@ -14,6 +14,8 @@ python3 pack.py on other systems. Save any old KINETIC8.bin first.
 Load KINETIC8.bin as a non-inverted cartridge with the F18A enabled.
 Pick KINETIC on the TI menu and press Fire. I walk you through the first
 two rooms in Manuals/Player.pdf. There's a little trick to the second one.
+Tap F three times from room 1 for Arcturus or four times for Noelle.
+See page 5 for a few hints if you get stuck.
 
 Can I assemble it with TI's Editor/Assembler?
 

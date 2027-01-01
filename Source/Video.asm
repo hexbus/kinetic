@@ -73,15 +73,17 @@ TURNA  DATA 6,4,2,0
 TURNB  DATA 2,0,6,4
 *
 * Four sequential 8x8 names per metatile. Write pairs in a single MOV.
-DRAW   LI   R1,SCENE
+DRAW   LI   R8,LIGHT
+       LI   R1,SCENE
        LI   R2,>2000
        LI   R4,11
 LINE   LI   R5,16
 TILE   MOV  *R1+,R3
        MOV  @FOG,R0
        JEQ  SEEN
-       MOV  @>01FE(R1),R0
-       JNE  SEEN
+       MOVB *R8,R6
+       COC  R0,R6
+       JEQ  SEEN
        MOV  R4,R0
        S    @CY,R0
        ABS  R0
@@ -92,7 +94,7 @@ TILE   MOV  *R1+,R3
        ABS  R0
        CI   R0,2
        JH   DARK
-       SETO @>01FE(R1)
+       SOCB @FOG,*R8
        JMP  SEEN
 DARK   CLR  *R2
        CLR  @32(R2)
@@ -106,8 +108,11 @@ SEEN   EQU  $
        LI   R3,43
 DOOR   CI   R3,15
        JNE  MAP
+* Only the original door artwork uses tile 44. Keep the spiral
+* for the other banks where that slot holds a lamp.
        MOV  @PAGES,R0
-       JEQ  MAP
+       CI   R0,1
+       JNE  MAP
        LI   R3,44
 MAP    CI   R3,48
        JL   RAW
@@ -123,7 +128,8 @@ RAW    SLA  R3,2
        MOV  R0,*R2
        AI   R0,>0202
        MOV  R0,@32(R2)
-ADVANC INCT R2
+ADVANC INC  R8
+       INCT R2
        DEC  R5
        JNE  TILE
        AI   R2,32

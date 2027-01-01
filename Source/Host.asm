@@ -20,7 +20,7 @@
 * Assemble DSK3.HOST with option R. The GPU is a separate object.
 * The TI reads controls and plays the PSG. The F18A runs the room.
 * Bank 0 hosts the TI code. Bank 3 holds GPU code and animation.
-* Banks 4 and 5 hold the title and menu. Banks 16-23 hold maps.
+* Banks 4 and 5 hold the title and menu. Maps use 16-23, 26 and 27.
 * Tile sets occupy banks 1, 2, 6-15, 24 and 25.
 * Kinetic. 32 x 8K standard non-inverted ROM. No expansion RAM required.
 LEVEL  EQU  >8340
@@ -224,6 +224,10 @@ ADVANC INC  @LEVEL
        JEQ  ENDING
        CI   R0,110
        JEQ  ENDING
+       CI   R0,120
+       JEQ  ENDING
+       CI   R0,130
+       JEQ  ENDING
        CI   R0,NROOMS
        JL   RELOAD
 ENDING CLR  @LEVEL
@@ -242,8 +246,16 @@ MENUIN MOV  R6,R1
        CI   R0,100
        JL   OPTIN
        CI   R0,110
+       JL   TORIFT
+       CI   R0,120
+       JL   TOARCT
+       CI   R0,130
        JHE  FIRST1
-       LI   R0,110
+       LI   R0,130
+       JMP  SELECT
+TOARCT LI   R0,120
+       JMP  SELECT
+TORIFT LI   R0,110
        JMP  SELECT
 OPTIN  LI   R0,100
        JMP  SELECT
