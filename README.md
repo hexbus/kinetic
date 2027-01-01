@@ -20,6 +20,8 @@ Reserved.
 
 # Kinetic for the TI-99/4A
 
+**You’ll need an F18A to play. No 32K memory expansion required.**
+
 I was watching somebody play [OxyD Magnum](https://youtu.be/Y5vDmzpOvLc) and got to wondering how much of that sort of game I could do on the TI. What if I let the F18A figure out where the marble was going to wind up? I figured I’d try two rooms. Well, I got a little carried away. All **150 rooms** fit in a **256K cartridge**!
 
 <p align="center">
@@ -31,9 +33,9 @@ I was watching somebody play [OxyD Magnum](https://youtu.be/Y5vDmzpOvLc) and got
 
 [Download KINETIC8.bin (150 rooms)](https://github.com/hexbus/kinetic/releases/download/v0.2.0/KINETIC8.bin) · [Player’s guide](Manuals/Player.pdf) · [Source and objects](https://github.com/hexbus/kinetic/archive/refs/heads/main.zip) · [Build instructions](Start.txt)
 
-Load **KINETIC8.bin** as a non-inverted, bank-switched cartridge on the TI or in JS99’er with the **F18A** enabled. You won’t need the 32K expansion. To check your copy, tap **S** at room 1. You should see **150**. If you see **120**, grab the cartridge above.
+Load **KINETIC8.bin** as a non-inverted, bank-switched cartridge. In JS99’er, turn on the F18A. Select **KINETIC** from the TI menu and tap **S** at room 1. You should see **150**. If you see **120**, grab the cartridge above.
 
-Select **KINETIC** from the TI menu. Use joystick 1 or **E, S, D and X** to bump a question mark and find its mate. Let go of the stick and you’ll see why I put the brakes on **Fire** and **Space**! **R** starts the room over.
+Tap **D** to get back to room 1 and press **Fire** or **Space**. Use joystick 1 or **E, S, D and X** to bump a question mark and find its mate. Let go of the stick and you’ll see why I put the brakes on **Fire** and **Space**! **R** starts the room over.
 
 ## How do I get to the other sets?
 
@@ -83,7 +85,7 @@ Every room in **Riker** has three screens. Bump a question mark in **First Conta
 
 ## Can I assemble it on the TI?
 
-I used TI’s Editor/Assembler in JS99’er for all 31 modules, including the F18A code. The cartridge matched my cross-assembled version byte for byte. Kinetic runs on my TI, too. I tested all 150 rooms with scripted controls in JS99’er.
+You’ll need the **32K expansion** if you want to assemble the source on the TI with Editor/Assembler. I used that setup in JS99’er for all 31 modules, including the F18A code. The cartridge matched my cross-assembled version byte for byte. Kinetic runs on my TI, too. I tested all 150 rooms with scripted controls in JS99’er.
 
 [Source guide](Manuals/Source.pdf) · [Assembly source](Source) · [Four TI disks](Disks) · [Room maps](Maps)
 
