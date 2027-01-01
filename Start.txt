@@ -1,0 +1,44 @@
+KINETIC   TI-99/4A + F18A   (c) 2026 GitHub.com/hexbus
+
+I started out wondering how much of a marble game I could get the F18A
+to do for me. Two rooms turned into 120 and the whole thing still fits
+in a 256K cartridge!
+
+How do I play it?
+
+Unzip this file. I've included the 27 assembled object files, so if you
+have Python 3 you can make the cartridge without assembling anything.
+From the folder where you found this file, run py pack.py on Windows or
+python3 pack.py on other systems. Save any old KINETIC8.bin first.
+
+Load KINETIC8.bin as a non-inverted cartridge with the F18A enabled.
+Pick KINETIC on the TI menu and press Fire. I walk you through the first
+two rooms in Manuals/Player.pdf. There's a little trick to the second one.
+
+Can I assemble it with TI's Editor/Assembler?
+
+Yes, even the part that runs on the F18A. Take a look at Manuals/Source.pdf.
+I show you how I did it and how to change a room on one of the disks.
+If you've already put your new object in Objects, run the same pack.py
+command you used to make the original cartridge.
+
+What if I want to work on the PC?
+
+For my cross-build I use Python 3 with Pillow, Node.js and xdt99. Set
+XAS99 to the full path of xas99.py and run py Build/build.py from this
+folder. The script reads Source, Maps and Build and puts the new cartridge
+in Build/Output/KINETIC8.bin. It generates the tables, artwork and sounds
+again, so I make my changes in the input files. If you've changed a TI
+object file instead, stick with pack.py.
+
+Where's the source?
+
+I've included my complete Kinetic source in this archive along with the
+objects. I'm making it available under the Common Public Attribution
+License 1.0. See LICENSE.txt and Exhibits A and B. Exhibit B requires
+prominent credit at startup for (c) 2026 GitHub.com/hexbus, including
+in Larger Works. You'll also find LICENSE on each of the four TI disks.
+For files that can't take comments, I've included NOTICE.txt alongside.
+
+The external tools, system software and third-party material keep their
+own license terms.
