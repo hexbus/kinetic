@@ -24,32 +24,38 @@ Reserved.
 
 **(c) 2026 GitHub.com/hexbus** &nbsp; · &nbsp; **CPAL-1.0** &nbsp; · &nbsp; 256K cartridge
 
-While I was watching somebody play OxyD Magnum, I got to wondering how much of that sort of game I could do on the TI with an F18A. I figured I’d try two rooms. Well, I got a little carried away!
+Enable the **F18A** and load **KINETIC8.bin** as a non-inverted, bank-switched cartridge. Select **KINETIC** on the TI menu. You won’t need the 32K expansion to play.
 
-<div class="shots"><img width="48%" src="screens/title.png" alt="Kinetic title screen with First Light selected"><img width="48%" src="screens/first-light.png" alt="First Light starts with the silver marble between four question marks"></div>
+<div class="shots challenge cover"><img width="48%" src="screens/title.png" alt="Kinetic title screen with First Light selected"><img width="48%" src="screens/first-light.png" alt="First Light with four question marks"></div>
 
-## How do I get started?
+## How do I get to the other sets?
 
-You’ll need an F18A. In JS99’er, enable it and load **KINETIC8.bin** as a non-inverted, bank-switched cartridge. Select **KINETIC** from the TI menu. You won’t need the 32K expansion to play.
+Tap **F** on the title screen for the next set. After Riker you’re back at room 1. Press **Fire** or **Space** to start.
 
-| What I want to do | Keyboard | Joystick 1 |
+| Set | Rooms | First room | F taps from room 1 |
+|---|---|---|---|
+| Main game | 1–100 | First Light | 0 |
+| Bonus | 101–110 | Gradient | 1 |
+| Rift | 111–120 | Afterglass | 2 |
+| Arcturus | 121–130 | Star Ferry | 3 |
+| Noelle | 131–140 | First Sight | 4 |
+| Riker | 141–150 | First Contact | 5 |
+
+**Want to try the last room first?** Go left from room 1 to wrap around to 150.
+
+| From room 1 | Keyboard | Joystick 1 |
 |---|---|---|
-| Back up or go ahead one room at the title | S or D | Left or right |
-| Back up or go ahead ten rooms | E or X | Up or down |
-| Start the room I’ve picked | Space | Fire |
-| Roll the marble | E up, X down, S left, D right | Push the stick |
-| Put on the brakes | Space | Fire |
-| Restart the room / return to the title | R / M | Use the keyboard |
-| Change sets / swap marbles / cycle pipes | F | Hold Fire to swap marbles |
-| Show the GPU counter, X, Y and hits | Hold G | Use the keyboard |
+| 130 · Fare Trade | S, E, E | Left, Up, Up |
+| 140 · Forever Yours | S, E | Left, Up |
+| 150 · All Good Things... | S | Left |
 
-## Let’s try First Light
+**S/D** (left/right) moves one room. **E/X** (up/down) moves ten. **M** takes you back to the title at your current room.
 
-1. See the question mark up near the top? Roll into it. That’s your first core. Tap Fire to slow down.
-2. Bump the lower-right one. **PAIRS** changes to **1/2**. Mismatched cores cover up again.
-3. Match the two on the left. You’ll hear a little tune and be on your way to room 2.
+### Let’s try First Light
 
-I’ve included my **CPAL-1.0** source in **Kinetic-EA.zip**. See **Manuals/LICENSE.txt** for the license and Exhibit B.
+Use joystick 1 or **E** up, **X** down, **S** left, **D** right. Tap **Fire** or **Space** to brake. **R** starts the room over.
+
+Bump the top question mark, then the lower-right one. **PAIRS** changes to **1/2**. If the marks don’t match, they cover up again. Match the two on the left and you’ll hear a little tune on your way to room 2.
 
 <div class="next kicker">KINETIC &nbsp; / &nbsp; ROOMS 2–20</div>
 
@@ -96,7 +102,7 @@ I tried to give you a chance to play with each new gadget before you’d need tw
 
 **Turnstile, room 51.** Starting at room 1, tap down five times at the title screen and press Fire. Try pushing on the middle of the brass bar. Now move up a square and bump the end of it. See how it swings around the center? Make sure there’s room for both ends to turn.
 
-**Triplet, room 72.** Press **M** to get back to the menu. From 51 go ahead ten rooms twice and one more to the right. I put three lamps in a row. A tap changes the lamp you hit and the lamps immediately above, below, left and right. Which one would you hit to turn all three on at once?
+**Triplet, room 72.** Press **M** to get back to the menu. From 51 go ahead ten rooms twice and one more to the right. I put three lamps in a column. A tap changes the lamp you hit and the lamps immediately above, below, left and right. Which one would you hit to turn all three on at once?
 
 ### A few hints before you get stuck
 
@@ -111,13 +117,15 @@ I tried to give you a chance to play with each new gadget before you’d need tw
 | 81–90 | Explore a little at a time. Once you’ve seen part of a dark room, it stays visible. |
 | 91–100 | Before you take a one-way passage, check for a coin, a hammer or a bridge you’ll need on the way back. |
 
+**Want to see what the F18A is doing?** Hold **G** to see the GPU counter, your position and the hit count.
+
 > **Try this with the sound up.** Give an ordinary wall a light tap, back up and hit it with a good running start. I wanted you to be able to hear how hard you’d hit something. The TI’s sound chip also gives the different cores their own notes.
 
 <div class="next kicker">KINETIC &nbsp; / &nbsp; BONUS AND RIFT</div>
 
-## How do I get to the other 50 rooms?
+## What happens after room 100?
 
-I left the ending at room 100. From **First Light** on the title screen, tap **F** once for **Bonus** or twice for **Rift**, then press **Fire**. Each set has its own finish. If you’ve already picked a room, **F** takes you to the beginning of the next set and eventually back to room 1.
+I left the original ending in there. Each of the five extra sets has its own finish, too. See the table on page 1 to pick a set.
 
 ### Bonus · 101–110
 
@@ -137,27 +145,23 @@ The arrows in **Gradient** point downhill. Let go of the stick on one and see wh
 
 **Why won’t my silver marble move?** Starting with **Cue Ball**, you have to sink the little green marbles first. One joystick moves all of them. Try going right in **Split**. The top one drops in its pocket and stays there. Now go left for the other one. By **Quartet** you’re steering four at once. Be ready to brake when you get control of the silver one again.
 
-> **Coming back later?** Jot down the room number. You can pick it again at the title screen. To jump from room 1 to room 150, tap left once.
+> **Coming back later?** Jot down the room number. You can pick it again at the title screen.
 
 <div class="next kicker">KINETIC &nbsp; / &nbsp; ARCTURUS AND NOELLE</div>
 
-## What did I do with the last 48K?
+## Remember that door in room 2?
 
-I used 16K for these two sets and 16K for Riker. I liked going back through that door in room 2, so I put six two-screen puzzles in each of these sets. **R** starts both sides over.
+I liked having to come back through it, so I put six two-screen puzzles apiece in Arcturus and Noelle. Pressing **R** starts both sides over.
 
 ### Arcturus · 121–130
 
-From **First Light**, tap **F** three times and hit Fire. You’ll start in **Star Ferry**.
-
 <div class="shots challenge"><img width="48%" src="screens/room-121.png" alt="Star Ferry with a coin above the marble and a spiral on the right"><img width="48%" src="screens/room-128.png" alt="Bank Shot with two boulders and two rings"></div>
 
-See that purple spiral on the right? Find the coin, open the lock and bump a question mark before you go through. The TI remembers the one you picked. In **Borrowed Time**, try taking something back with you.
+See that purple spiral on the right in **Star Ferry**? Find the coin, open the lock and bump a question mark before you go through. The TI remembers the one you picked. In **Borrowed Time**, try taking something back with you.
 
 **Bank Shot** had me thinking about how to stop the rocks. See the little brown block to the right of the top one? Knock the rock into it. Now get above the rock. I’ll let you figure out the rest.
 
 ### Noelle · 131–140
-
-Tap **F** four times from room 1. If you’re already in Arcturus, once will do it.
 
 <div class="shots challenge"><img width="48%" src="screens/room-131-east.png" alt="Part of the second screen uncovered in First Sight"><img width="48%" src="screens/light-wave.png" alt="A glass bridge breaking up behind the marble in Glass Heart"></div>
 
@@ -171,7 +175,7 @@ In **Cold Feet** and **Trust Fall** the light follows you. By **Forever Yours** 
 
 ## How about one more screen?
 
-Tap **F** five times from room 1 and hit **Fire**. You’re in **First Contact**, room 141. I put three screens in every one of the last ten rooms. Look in the lower right corner to see which one you’re on.
+Starting with **First Contact**, room 141, every room in Riker has three screens. Look in the lower right corner to see which one you’re on.
 
 <div class="shots"><img width="48%" src="screens/room-141-page-3.png" alt="The third screen of First Contact with two pairs matched"><img width="48%" src="screens/room-145-page-2.png" alt="The second screen of 5 of 10 with a row of lights above the wall"></div>
 
@@ -187,9 +191,9 @@ Try bumping a question mark on the first screen and taking the spiral on the rig
 
 You do in **Nagilum**. Take your time coming out of a spiral. You’re still rolling at the same speed you went in. I’d keep a thumb on the fire button.
 
-### All Good Things...
+### Room 150 · All Good Things...
 
-If you’d like to skip ahead to room 150, tap **left once** from room 1 and hit **Fire**. Wait for the TI to finish playing the signal. When it asks you to repeat it, tap out the directions on joystick 1 or use **E, X, S and D**. Let the stick come back to center between taps, even if the next arrow points the same way.
+Wait for the TI to finish playing the signal. When it asks you to repeat it, tap out the directions on joystick 1 or use **E, X, S and D**. Let the stick come back to center between taps, even if the next arrow points the same way.
 
 Miss one? I’ll play it again. You can also hit **Fire** to hear it again. Once you’ve got it, you can fall in a hole or hit **R** without having to do it over. Going back to the title screen is another story.
 

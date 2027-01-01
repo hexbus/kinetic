@@ -20,60 +20,71 @@ Reserved.
 
 # Kinetic for the TI-99/4A
 
-While I was watching somebody play [OxyD Magnum](https://youtu.be/Y5vDmzpOvLc), I got to wondering how much of a game like that I could do on the TI. What if I used the F18A as a coprocessor and let it figure out where the marble was going to wind up?
-
-I figured I’d try it with a couple of rooms. Well, I got a little carried away. There are 150 of them now, and the whole cartridge still fits in 256K!
+I was watching somebody play [OxyD Magnum](https://youtu.be/Y5vDmzpOvLc) and got to wondering how much of that sort of game I could do on the TI. What if I let the F18A figure out where the marble was going to wind up? I figured I’d try two rooms. Well, I got a little carried away. All **150 rooms** fit in a **256K cartridge**!
 
 <p align="center">
-  <img src="Manuals/screens/title.png" width="47%" style="display:inline-block;width:36%;margin:0 6pt" alt="Kinetic title screen on the TI-99/4A">
-  <img src="Manuals/screens/room-051.png" width="47%" style="display:inline-block;width:36%;margin:0 6pt" alt="Room 51, Turnstile, with a brass bar blocking the way">
+  <img src="Manuals/screens/title.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Kinetic title screen on the TI-99/4A">
+  <img src="Manuals/screens/room-051.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Room 51, Turnstile, with a brass bar blocking the way">
 </p>
 
 ## Want to try it?
 
-[Make the 150-room cartridge](Start.txt) · [Player’s guide](Manuals/Player.pdf) · [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.1.0/Kinetic-Rift.mp4)
+[Download the 150-room source and objects](https://github.com/hexbus/kinetic/archive/refs/heads/main.zip) · [Player’s guide](Manuals/Player.pdf) · [Build instructions](Start.txt)
 
-Download this branch and run `py pack.py` on Windows or `python3 pack.py` on other systems. I’ve included the assembled objects so you can make **KINETIC8.bin** right away. Save any old copy first.
+Unzip the download and run `py pack.py` on Windows or `python3 pack.py` on other systems. Save any old **KINETIC8.bin** first. Load the new one as a non-inverted, bank-switched cartridge on a TI-99/4A or in JS99’er. You’ll need the **F18A** enabled. No 32K expansion is needed to play.
 
-You’ll need a TI-99/4A with an F18A, or you can try it in JS99’er with the F18A turned on. Load it as a non-inverted bank-switched cartridge and select **KINETIC**. You don’t need the 32K expansion to play.
+Select **KINETIC** from the TI menu. Use joystick 1 or **E, S, D and X** to bump a question mark and find its mate. Let go of the stick and you’ll see why I put the brakes on **Fire** and **Space**! **R** starts the room over.
 
-Use joystick 1 or **E, S, D and X**. Roll into a question mark and find its mate. Let go of the stick and you’ll see why I put the brakes on the fire button! **Space** works, too. **R** starts the room over and **M** takes you back to the menu.
+## How do I get to the other sets?
 
-Try the end of the brass bar in **Turnstile**, above. To get there from room 1, tap down five times at the title screen and press Fire.
+Tap **F** on the title screen for the next set. After Riker you’re back at room 1. Press **Fire** or **Space** to start.
+
+| Set | Rooms | First room | F taps from room 1 |
+|---|---|---|---|
+| Main game | 1–100 | First Light | 0 |
+| Bonus | 101–110 | Gradient | 1 |
+| Rift | 111–120 | Afterglass | 2 |
+| Arcturus | 121–130 | Star Ferry | 3 |
+| Noelle | 131–140 | First Sight | 4 |
+| Riker | 141–150 | First Contact | 5 |
+
+**Want to try the last room first?** Go left from room 1 to wrap around to 150.
+
+| From room 1 | Keyboard | Joystick 1 |
+|---|---|---|
+| 130 · Fare Trade | S, E, E | Left, Up, Up |
+| 140 · Forever Yours | S, E | Left, Up |
+| 150 · All Good Things... | S | Left |
+
+**S/D** (left/right) moves one room. **E/X** (up/down) moves ten. **M** takes you back to the title at your current room.
+
+## What did I get myself into?
 
 <p align="center">
-  <img src="Manuals/screens/linked.png" width="47%" style="display:inline-block;width:36%;margin:0 6pt" alt="Room 109, Manifold, with the pipe connected and the gate open">
-  <img src="Manuals/screens/rift-118.png" width="47%" style="display:inline-block;width:36%;margin:0 6pt" alt="Room 118, Quartet, with four green marbles controlled by one joystick">
+  <img src="Manuals/screens/linked.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Room 109, Manifold, with the pipe connected and the gate open">
+  <img src="Manuals/screens/rift-118.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Room 118, Quartet, with four green marbles controlled by one joystick">
 </p>
 
-**Manifold and Quartet.** How do you get four marbles into four different pockets with one joystick? From room 1, press **F** once for the ten Bonus rooms or twice for the ten Rift rooms.
-
-## What did I do with that extra 48K?
-
-I put six two-screen rooms apiece in **Arcturus** and **Noelle**. Then I got to wondering if I could do three.
+In **Manifold** I’ve finally got the pipe connected. In **Quartet** I’ve got four marbles and one joystick. [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.1.0/Kinetic-Rift.mp4).
 
 <p align="center">
-  <img src="Manuals/screens/room-121.png" width="47%" style="display:inline-block;width:30%;margin:0 6pt" alt="Star Ferry with the purple spiral leading to the other screen">
-  <img src="Manuals/screens/light-wave.png" width="47%" style="display:inline-block;width:30%;margin:0 6pt" alt="The glass breaking up behind the marble in Glass Heart">
+  <img src="Manuals/screens/room-121.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Star Ferry with the purple spiral leading to the other screen">
+  <img src="Manuals/screens/light-wave.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="The glass breaking up behind the marble in Glass Heart">
 </p>
 
-Tap **F** three times from room 1 for **Arcturus** or four for **Noelle**. In **First Sight**, go through the spiral and come back. See what the flashlight remembers? Turn the sound up for **Glass Heart**.
-
-## How about three screens?
+I put six two-screen puzzles apiece in **Arcturus** and **Noelle**. Go through the spiral in **First Sight** and come back. See what the flashlight remembers? Turn up the sound for **Glass Heart**.
 
 <p align="center">
-  <img src="Manuals/screens/room-141-page-3.png" width="47%" style="display:inline-block;width:30%;margin:0 6pt" alt="Screen three of First Contact with a coin and hammer in the inventory">
-  <img src="Manuals/screens/room-145-page-2.png" width="47%" style="display:inline-block;width:30%;margin:0 6pt" alt="The lights in room 145, 5 of 10">
+  <img src="Manuals/screens/room-141-page-3.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Screen three of First Contact with a coin and hammer in the inventory">
+  <img src="Manuals/screens/room-145-page-2.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="The lights in room 145, 5 of 10">
 </p>
 
-Tap **F** five times from room 1 for **Riker**. All ten rooms have three screens apiece. Bump a question mark in **First Contact** and see how far you have to go to find the other one. In **5 of 10** I gave you five coins for five locks. I’ll let you count the lights.
-
-For **All Good Things...**, tap left once from room 1 and press Fire. Listen to the signal and tap it back on the joystick. I’ve still got 16K left. I might have to quit while I’m ahead.
+Every room in **Riker** has three screens. Bump a question mark in **First Contact** and see how far you have to go to find its mate. In **5 of 10** I gave you five coins for five locks. I’ll let you count the lights.
 
 ## Can I assemble it on the TI?
 
-I used TI’s Editor/Assembler in JS99’er for all 31 modules, including the F18A code. The cartridge matched my cross-assembled version byte for byte. Here are [the four TI disks](Disks), [my source guide](Manuals/Source.pdf) and [the build instructions](Start.txt).
+I used TI’s Editor/Assembler in JS99’er for all 31 modules, including the F18A code. The cartridge matched my cross-assembled version byte for byte. I ran all 150 rooms with scripted controls. I still need to try it on a real TI.
 
-I ran all 150 rooms in JS99’er with scripted controls. I still need to try it on a real TI.
+[Source guide](Manuals/Source.pdf) · [Assembly source](Source) · [Four TI disks](Disks) · [Room maps](Maps)
 
-**(c) 2026 GitHub.com/hexbus** · My [source](Source) and [disk images](Disks) are available under [CPAL 1.0](LICENSE.txt). See Exhibit B for the startup credit.
+**(c) 2026 GitHub.com/hexbus** · I’ve released Kinetic under [CPAL 1.0](LICENSE.txt). See Exhibit B for the startup credit.

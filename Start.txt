@@ -14,8 +14,8 @@ python3 pack.py on other systems. Save any old KINETIC8.bin first.
 Load KINETIC8.bin as a non-inverted cartridge with the F18A enabled.
 Pick KINETIC on the TI menu and press Fire. I walk you through the first
 two rooms in Manuals/Player.pdf. There's a little trick to the second one.
-Tap F three times from room 1 for Arcturus or four times for Noelle.
-Five taps gets you to Riker. See pages 5 and 6 for a few hints.
+Tap F on the title screen to pick the next set. See page 1 of the
+player's guide for the shortcuts, including rooms 130, 140 and 150.
 
 Can I assemble it with TI's Editor/Assembler?
 
