@@ -18,23 +18,6 @@ code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 Reserved.
 -->
 
-<style>
-main { line-height: 1.34 }
-main h1, main h2 { color: #112845; font-family: "Segoe UI", sans-serif; font-weight: 750 }
-main h1 { font-size: 24pt; margin-bottom: 6pt }
-main h2 { font-size: 15pt; border-color: #068687; margin-top: 10pt }
-main h3 { color: #076867; font: 700 11.5pt "Segoe UI"; margin: 11pt 0 4pt }
-main th { background: #142e49; color: white }
-main tbody tr:nth-child(even) td { background: #eff7f8 }
-main th,main td { padding: 3.4pt 6pt; font-size: 9pt }
-main blockquote { border-color: #007f81; background: #eef8f8 }
-main pre { border-left-color: #007f81 }
-.shots { display:flex; justify-content:space-between; gap:12pt; margin: 8pt 0 5pt }
-.shots img { width: 48.6%; margin: 0; image-rendering: pixelated }
-.kicker { font: bold 9pt "Segoe UI"; color: #067271; letter-spacing: 1.5pt }
-.next { break-before: page; padding-top: 2pt }
-</style>
-
 <div class="kicker">TI EDITOR/ASSEMBLER &nbsp; / &nbsp; 120-ROOM EDITION</div>
 
 # Kinetic source guide
@@ -90,7 +73,7 @@ Look at the listing at `>2522`. You’ll see `>0CA0` followed by `>2616`. That s
 4. **Video.asm** redraws the room when it changes. **Sprites.asm** takes care of the marble and sparks. The GPU writes the event to `>B000` and waits for the TI.
 5. Back on the TI, ASK and RANK decide what you’ll hear. PLAY sends the bytes to `>8400`. Event 72 starts tune 8. I didn’t want a tap against the wall cutting off the victory tune!
 
-<div class="shots"><img src="screens/gpu.png" alt="Debug strip showing GPU, X, Y and H"><img src="screens/rift-118.png" alt="Quartet has four green marbles in separate lanes"></div>
+<div class="shots"><img width="48%" src="screens/gpu.png" alt="Debug strip showing GPU, X, Y and H"><img width="48%" src="screens/rift-118.png" alt="Quartet has four green marbles in separate lanes"></div>
 
 **Try holding G.** I put the GPU count, X, Y and the hit count H on the bottom line in hex. In **Quartet** the count keeps going while the silver marble sits still. To follow the first green one, look at `>1F00` and `>1F02`. Allow eight bytes per marble.
 
@@ -139,7 +122,7 @@ Watch what happens at `>3800`. I put the animation frames there first. The GPU c
 
 Let’s move the marble one square to the right in **Afterglass**, room 111. Here’s what I started with on the left and what I got on the right. Compare the marble with the little square block below it.
 
-<div class="shots"><img src="screens/rift-111.png" alt="Afterglass with the marble on column 2"><img src="screens/moved.png" alt="Edited Afterglass with the marble on column 3"></div>
+<div class="shots"><img width="48%" src="screens/rift-111.png" alt="Afterglass with the marble on column 2"><img width="48%" src="screens/moved.png" alt="Edited Afterglass with the marble on column 3"></div>
 
 1. Work on a copy of **Kinetic-Assets3.dsk**. Open BANK23 in the editor. On the PC it’s **Assets3/Bank23.asm**. Find the row below at `>6BE0`. Change just the first word from `>1400` to `>1C00`.
 2. Assemble **DSK3.BANK23** with option R. Copy the object back as **Objects/BANK23.obj** and run the packer as I described on page 1.

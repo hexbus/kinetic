@@ -18,23 +18,6 @@ code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 Reserved.
 -->
 
-<style>
-main { line-height: 1.34 }
-main h1, main h2 { color: #112845; font-family: "Segoe UI", sans-serif; font-weight: 750 }
-main h1 { font-size: 24pt; margin-bottom: 6pt }
-main h2 { font-size: 15pt; border-color: #068687; margin-top: 10pt }
-main h3 { color: #076867; font: 700 11.5pt "Segoe UI"; margin: 11pt 0 4pt }
-main th { background: #142e49; color: white }
-main tbody tr:nth-child(even) td { background: #eff7f8 }
-main th,main td { padding: 3.4pt 6pt; font-size: 9pt }
-main blockquote { border-color: #007f81; background: #eef8f8 }
-main pre { border-left-color: #007f81 }
-.shots { display:flex; justify-content:space-between; gap:12pt; margin: 8pt 0 5pt }
-.shots img { width: 48.6%; margin: 0; image-rendering: pixelated }
-.kicker { font: bold 9pt "Segoe UI"; color: #067271; letter-spacing: 1.5pt }
-.next { break-before: page; padding-top: 2pt }
-</style>
-
 <div class="kicker">TI-99/4A &nbsp; / &nbsp; F18A &nbsp; / &nbsp; 120 ROOMS</div>
 
 # Kinetic player’s guide
@@ -43,7 +26,7 @@ main pre { border-left-color: #007f81 }
 
 While I was watching somebody play OxyD Magnum, I got to wondering how much of that sort of game I could do on the TI with an F18A. I figured I’d try two rooms. Well, I got a little carried away!
 
-<div class="shots"><img src="screens/title.png" alt="Kinetic title screen with First Light selected"><img src="screens/first-light.png" alt="First Light starts with the silver marble between four question marks"></div>
+<div class="shots"><img width="48%" src="screens/title.png" alt="Kinetic title screen with First Light selected"><img width="48%" src="screens/first-light.png" alt="First Light starts with the silver marble between four question marks"></div>
 
 ## How do I get started?
 
@@ -74,7 +57,7 @@ I’ve included my **CPAL-1.0** source in **Kinetic-EA.zip**. See **Manuals/LICE
 
 Count the question marks in **Over the Sill**. There are only two on the first screen, and they don’t match. So how are you going to get two pairs out of that?
 
-<div class="shots"><img src="screens/sill.png" alt="Room 2, west side, with the blue door on the right"><img src="screens/beyond.png" alt="The other half of room 2, with a return door on the left"></div>
+<div class="shots"><img width="48%" src="screens/sill.png" alt="Room 2, west side, with the blue door on the right"><img width="48%" src="screens/beyond.png" alt="The other half of room 2, with a return door on the left"></div>
 
 Bump the upper-left block in the first picture. Go down around the end of the wall and roll through the blue door on the right. You’re still in room 2. The TI remembers which core you uncovered on the other screen.
 
@@ -107,7 +90,7 @@ You don’t have to. Press **F** or hold **Fire** for about half a second. Now y
 
 I tried to give you a chance to play with each new gadget before you’d need two or three of them to get through a room. If you’d like to see what a particular one does, you can go right to it from the title screen.
 
-<div class="shots"><img src="screens/room-051.png" alt="The brass turnstile closes the passage in room 51"><img src="screens/room-072.png" alt="A column of three lamps in room 72"></div>
+<div class="shots"><img width="48%" src="screens/room-051.png" alt="The brass turnstile closes the passage in room 51"><img width="48%" src="screens/room-072.png" alt="A column of three lamps in room 72"></div>
 
 ### Try these two with the joystick
 
@@ -140,7 +123,7 @@ I left the ending at room 100. From **First Light** on the title screen, tap **F
 
 The arrows in **Gradient** point downhill. Let go of the stick on one and see where you wind up. In **Dog Watch**, bump the boulder to the right. The wall stops it in line with the ring. Now get underneath it and give it another push. Your brake won’t stop a boulder once it’s rolling.
 
-<div class="shots"><img src="screens/bag.png" alt="Manifold with four pipe pieces in the inventory"><img src="screens/linked.png" alt="The completed run of pipe and a green check mark"></div>
+<div class="shots"><img width="48%" src="screens/bag.png" alt="Manifold with four pipe pieces in the inventory"><img width="48%" src="screens/linked.png" alt="The completed run of pipe and a green check mark"></div>
 
 **How do I get the water turned on?** In the picture on the left I’ve picked up four pieces of pipe in **Manifold**. See the **>** beside the room name?
 
