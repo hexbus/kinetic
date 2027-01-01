@@ -1,6 +1,6 @@
 [
   {
-    "name": "NIGHT SHIFT",
+    "name": "FIRST SIGHT",
     "hint": "THE DARK REMEMBERS YOUR ROUTE",
     "tiles": 11,
     "map": [
@@ -32,7 +32,7 @@
     "fog": true
   },
   {
-    "name": "LIGHTS OUT",
+    "name": "GLASS HEART",
     "hint": "TRUST YOUR EARS ON THE GLASS",
     "tiles": 14,
     "fog": true,
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "name": "COUNTERFLOW",
+    "name": "MIXED SIGNALS",
     "hint": "EACH SWITCH RULES ITS OWN SIDE",
     "tiles": 9,
     "map": [
@@ -83,7 +83,7 @@
     "fog": false
   },
   {
-    "name": "TUMBLERS",
+    "name": "DOUBLE DATE",
     "hint": "THREAD THE FOUR NEEDLES",
     "tiles": 14,
     "map": [
@@ -101,7 +101,7 @@
     ]
   },
   {
-    "name": "COLD IRON",
+    "name": "CRUSH",
     "hint": "TAKE THE TOOL THROUGH THE DOOR",
     "tiles": 10,
     "map": [
@@ -133,7 +133,7 @@
     "fog": false
   },
   {
-    "name": "CROOKED MILE",
+    "name": "LONG DISTANCE",
     "hint": "THE LONG WAY ROUND IS SHORTER",
     "tiles": 8,
     "map": [
@@ -165,7 +165,7 @@
     "fog": false
   },
   {
-    "name": "SIPHON",
+    "name": "LOVE KNOT",
     "hint": "FOUR BENDS   TWO STRAIGHTS",
     "tiles": 13,
     "map": [
@@ -183,8 +183,8 @@
     ]
   },
   {
-    "name": "BLACK ICE",
-    "hint": "FEEL YOUR WAY TO THE LIGHT",
+    "name": "COLD FEET",
+    "hint": "CRACKED FLOOR GIVES WAY ONCE",
     "tiles": 11,
     "map": [
       "%##=##%##=%##=#%",
@@ -201,67 +201,71 @@
     ],
     "next": [
       "%##=##%##=%##=#%",
-      "#..............#",
-      "#..c.........b.#",
-      "#..............#",
-      "###uUu##########",
-      "#Q.i.iii..iiii.#",
-      "#..iiiii#..iii.#",
-      "#########uUu####",
-      "#.a..........z.#",
-      "#..............#",
+      "#......#.......#",
+      "#......x.c...b.#",
+      "####...#.......#",
+      "#......#.......#",
+      "#Q.....x.......#",
+      "#......###uUu###",
+      "#..##.##.......#",
+      "#......x..a....#",
+      "#......#.......#",
       "%##=##%##=%##=#%"
     ],
-    "fog": true
+    "fog": true,
+    "spotlight": "square"
   },
   {
-    "name": "LAST CALL",
-    "hint": "SAVE THREE TRIPS FOR THE PAIRS",
+    "name": "TRUST FALL",
+    "hint": "THREE BRIDGES   THREE PROMISES",
     "tiles": 14,
     "map": [
       "%#==#%#==#%#==#%",
       "#g..#a....b#..o#",
       "#.#.#.@.G..#.#.#",
       "#.#.#.c....#.#.#",
-      "###.#!~!~~!#.###",
-      "#...#!~!~~!#...#",
-      "#.###!~!~~!###.#",
+      "###.#x~x~~x#.###",
+      "#...#x~x~~x#...#",
+      "#.###x~x~~x###.#",
       "#.#.#...a..#.#.#",
       "#.#.#....X.#.#.#",
       "#..o#b....c#g..#",
       "%#==#%#==#%#==#%"
-    ]
+    ],
+    "fog": true,
+    "spotlight": "square"
   },
   {
-    "name": "MIDNIGHT",
-    "hint": "LIGHT THE WAY AND BRING IT BACK",
+    "name": "FOREVER YOURS",
+    "hint": "FIVE CROSSINGS   FIND THE TOOL",
     "tiles": 12,
     "map": [
       "%##=##%##=%##=#%",
-      "#....#....#....#",
-      "#....r.c..#..b.#",
-      "#.$..#....#....#",
-      "#....#....#....#",
-      "#....###.##...P#",
-      "#....#....w....#",
-      "#....#....V....#",
-      "#.a..L.@..w....#",
-      "#....#....#....#",
+      "#....#....>x>..#",
+      "#.a..r....###..#",
+      "#..$.#....<x<..#",
+      "#....#....###..#",
+      "###.####@.>x>.P#",
+      "#.#..#....###..#",
+      "#c#..#....<x<..#",
+      "#...b#....###..#",
+      "#....#....>x>..#",
       "%##=##%##=%##=#%"
     ],
     "next": [
       "%##=##%##=%##=#%",
-      "#..............#",
-      "#.$.c.......bh.#",
-      "#..............#",
-      "###uUu##########",
-      "#Q.............#",
+      "#.......#..#...#",
+      "#.....h.#.b#...#",
       "#.......#......#",
-      "###########L####",
-      "#.a............#",
-      "#............z.#",
+      "###uUu###.....c#",
+      "#Q......L......#",
+      "#.......###uUu##",
+      "#.......#......#",
+      "#.......#....a.#",
+      "#.......#......#",
       "%##=##%##=%##=#%"
     ],
-    "fog": true
+    "fog": true,
+    "spotlight": "cross"
   }
 ]

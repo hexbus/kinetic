@@ -60,13 +60,13 @@ def cartridge(folder):
     host = read_object(folder/'HOST.obj', 0x6000, 8192)
     gpu = read_object(folder/'GPU.obj', 0x2400, 7168)
     anim = read_object(folder/'ANIM.obj', 0x6040, 1920)
-    if len(anim) != 1920 or len(gpu) <= 0x1960 or any(gpu[0x1400:0x1960]):
+    if len(anim) != 1920 or len(gpu) <= 0x1a20 or any(gpu[0x1400:0x1a20]):
         raise ValueError('Check VRAM layout and animation length')
     # The host stages animation in the gap before loading the high code.
     # The low part is always padded up to the board address at >3800.
-    payload = gpu[:0x1400] + anim + gpu[0x1960:]
+    payload = gpu[:0x1400] + anim + gpu[0x1a20:]
     banks = [host.ljust(8192, bytes(1))]
-    for bank in range(1, 28):
+    for bank in range(1, 30):
         if bank == 3:
             data = payload
         else:

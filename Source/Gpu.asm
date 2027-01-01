@@ -30,9 +30,9 @@ GRET   EQU  >0C00   F18A return
 * >2000..>23FF  screen and tile attributes
 * >2400..>37FF  shared GPU program, low part
 * >3800..>39FF  board and room parameters
-* >3A00..>3BFF  visible tiles and beam traces
-* >3C00..>3D5F  second screen
-* >3D60..>3FFF  shared GPU program, high part
+* >3A00..>3B5F  visible tiles and beam traces
+* >3B60..>3E1F  two inactive screens, 352 bytes each
+* >3E20..>3FFF  shared GPU program, high part
 * >4000..>47FF  GPU RAM, animation frames then stack
 *
 * One VR56 wake = one control packet. Only the host writes INPUT.
@@ -78,6 +78,10 @@ INK    EQU  >39E8
 PAD    EQU  >39EA
 * One bit per screen in each byte of the 176-byte light map.
 LIGHT  EQU  >1F50
+* Zero remembers the trail. 1 lights nine tiles, 2 lights five.
+LAMP   EQU  >1EF6
+SIDE   EQU  >1EF8   Active screen offset 0, 352 or 704
+STASH  EQU  >3B60   Left and right swap slots
 FOG    EQU  >1EC8
 CENTRE EQU  >1ECA
 CX     EQU  >1ECC
@@ -117,6 +121,7 @@ ZERO   CLR  *R1+
        MOV  @>39FE,R0
        CI   R0,>4C54
        JNE  VISIBL
+       MOV  @>39FC,@LAMP
        LI   R0,>0100
        MOV  R0,@FOG
        LI   R2,LIGHT
@@ -175,7 +180,13 @@ MORTAL MOV  @SLEEP,R0
        JEQ  LIVE
        DEC  @SLEEP
        JNE  TAIL
-       DATA GCALL,REPAIR
+* A lost crossing requires both original boards, including inventory.
+       MOV  @LAMP,R0
+       JEQ  PATCH
+       LI   R0,73
+       MOV  R0,@EVENT
+       JMP  TAIL
+PATCH  DATA GCALL,REPAIR
        DATA GCALL,RESET
        DATA GCALL,SURVEY
        MOV  @REDRAW,R0
@@ -207,6 +218,41 @@ TAIL   DATA GCALL,SPRITE
        MOVB R0,@>B000
        JMP  WAIT
 *
+       COPY "DSK3.MOTION"
+       COPY "DSK3.IMPACT"
+       COPY "DSK3.VIDEO"
+READY  EQU  $
+       COPY "DSK3.READY"
+       COPY "DSK3.SPRITES"
+       COPY "DSK3.GEAR"
+       COPY "DSK3.GLASS"
+       COPY "DSK3.BONUS"
+DBGTXT EQU  $
+       COPY "DSK3.DEBUG"
+* Second code region follows both inactive screens.
+       AORG >3E20
+       COPY "DSK3.GREENS"
+* R6 is the start of the slot we just swapped. R2 is its end.
+* Ignore a remembered core on the untouched third board.
+RELOC  MOV  R6,R7
+       AI   R7,-BOARD
+       LI   R1,FIRST
+FIXPTR MOV  *R1,R0
+       JEQ  EMPTY
+       CI   R0,HUD
+       JL   HIDEPT
+       C    R0,R6
+       JL   EMPTY
+       C    R0,R2
+       JHE  EMPTY
+       S    R7,R0
+       JMP  EMPTY
+HIDEPT A    R7,R0
+EMPTY  MOV  R0,*R1+
+       CI   R1,MISS
+       JL   FIXPTR
+       DATA GRET
+*
 RESET  CLR  @HOVER
        CLR  @LAND
        MOV  @WHICH,R0
@@ -223,18 +269,4 @@ STOP   EQU  $
        CLR  @LOCK
        DATA GRET
 *
-       COPY "DSK3.MOTION"
-       COPY "DSK3.IMPACT"
-       COPY "DSK3.VIDEO"
-READY  EQU  $
-       COPY "DSK3.READY"
-       COPY "DSK3.SPRITES"
-       COPY "DSK3.GEAR"
-       COPY "DSK3.GLASS"
-       COPY "DSK3.BONUS"
-DBGTXT EQU  $
-       COPY "DSK3.DEBUG"
-* Second code region follows the alternate room.
-       AORG >3D60
-       COPY "DSK3.GREENS"
        END

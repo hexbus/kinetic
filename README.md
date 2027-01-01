@@ -22,7 +22,7 @@ Reserved.
 
 While I was watching somebody play [OxyD Magnum](https://youtu.be/Y5vDmzpOvLc), I got to wondering how much of a game like that I could do on the TI. What if I used the F18A as a coprocessor and let it figure out where the marble was going to wind up?
 
-I figured I’d try it with a couple of rooms. Well, I got a little carried away. There are 140 of them now, and the whole cartridge still fits in 256K!
+I figured I’d try it with a couple of rooms. Well, I got a little carried away. There are 150 of them now, and the whole cartridge still fits in 256K!
 
 <p align="center">
   <img src="Manuals/screens/title.png" width="47%" style="display:inline-block;width:36%;margin:0 6pt" alt="Kinetic title screen on the TI-99/4A">
@@ -31,7 +31,7 @@ I figured I’d try it with a couple of rooms. Well, I got a little carried away
 
 ## Want to try it?
 
-[Make the 140-room cartridge](Start.txt) · [Player’s guide](Manuals/Player.pdf) · [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.1.0/Kinetic-Rift.mp4)
+[Make the 150-room cartridge](Start.txt) · [Player’s guide](Manuals/Player.pdf) · [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.1.0/Kinetic-Rift.mp4)
 
 Download this branch and run `py pack.py` on Windows or `python3 pack.py` on other systems. I’ve included the assembled objects so you can make **KINETIC8.bin** right away. Save any old copy first.
 
@@ -50,21 +50,30 @@ Try the end of the brass bar in **Turnstile**, above. To get there from room 1, 
 
 ## What did I do with that extra 48K?
 
-Remember going through the door in room 2 and finding the other half of the puzzle? I wanted to do a few more like that. Now there are six two-screen puzzles apiece in **Arcturus** and **Noelle**. That used up two 8K banks. I’ve still got 32K to play with!
+I put six two-screen rooms apiece in **Arcturus** and **Noelle**. Then I got to wondering if I could do three.
 
 <p align="center">
-  <img src="Manuals/screens/room-121.png" width="47%" style="display:inline-block;width:36%;margin:0 6pt" alt="Star Ferry with the purple spiral leading to the other screen">
-  <img src="Manuals/screens/light-wave.png" width="47%" style="display:inline-block;width:36%;margin:0 6pt" alt="The glass breaking up behind the marble in Lights Out">
+  <img src="Manuals/screens/room-121.png" width="47%" style="display:inline-block;width:30%;margin:0 6pt" alt="Star Ferry with the purple spiral leading to the other screen">
+  <img src="Manuals/screens/light-wave.png" width="47%" style="display:inline-block;width:30%;margin:0 6pt" alt="The glass breaking up behind the marble in Glass Heart">
 </p>
 
-From room 1, tap **F** three times for **Arcturus** or four times for **Noelle**. The purple spiral in **Star Ferry** takes you to the other screen. In **Night Shift**, try coming back through it and see what the flashlight remembers. If you want to try **Lights Out**, go one room to the right from there. Turn the sound up for that one!
+Tap **F** three times from room 1 for **Arcturus** or four for **Noelle**. In **First Sight**, go through the spiral and come back. See what the flashlight remembers? Turn the sound up for **Glass Heart**.
+
+## How about three screens?
+
+<p align="center">
+  <img src="Manuals/screens/room-141-page-3.png" width="47%" style="display:inline-block;width:30%;margin:0 6pt" alt="Screen three of First Contact with a coin and hammer in the inventory">
+  <img src="Manuals/screens/room-145-page-2.png" width="47%" style="display:inline-block;width:30%;margin:0 6pt" alt="The lights in room 145, 5 of 10">
+</p>
+
+Tap **F** five times from room 1 for **Riker**. All ten rooms have three screens apiece. Bump a question mark in **First Contact** and see how far you have to go to find the other one. In **5 of 10** I gave you five coins for five locks. I’ll let you count the lights.
+
+For **All Good Things...**, tap left once from room 1 and press Fire. Listen to the signal and tap it back on the joystick. I’ve still got 16K left. I might have to quit while I’m ahead.
 
 ## Can I assemble it on the TI?
 
-That was the other thing I wanted to find out. I used TI’s Editor/Assembler in JS99’er to assemble all 29 modules, including the F18A code. The cartridge I made from those object files matched the cross-assembled version byte for byte.
+I used TI’s Editor/Assembler in JS99’er for all 31 modules, including the F18A code. The cartridge matched my cross-assembled version byte for byte. Here are [the four TI disks](Disks), [my source guide](Manuals/Source.pdf) and [the build instructions](Start.txt).
 
-I’ve included [the four TI disks](Disks), [my source guide](Manuals/Source.pdf) and [the build instructions](Start.txt).
-
-I’ve run all 140 rooms in JS99’er. I still need to try this build on a real TI. If you give it a shot, I’d love to hear which cartridge hardware and F18A version you used.
+I ran all 150 rooms in JS99’er with scripted controls. I still need to try it on a real TI.
 
 **(c) 2026 GitHub.com/hexbus** · My [source](Source) and [disk images](Disks) are available under [CPAL 1.0](LICENSE.txt). See Exhibit B for the startup credit.

@@ -439,7 +439,7 @@ def intro(rooms):
   if key not in cache:
    cache[key]=len(patterns);patterns.append(im);attrs.append(p*2)
   return cache[key]
- def make(end):
+ def make(end,final=False):
   im=Image.new('L',(256,192));d=ImageDraw.Draw(im)
   cols=[2]*24
   # Emblem and concentric bearing races
@@ -482,6 +482,27 @@ def intro(rooms):
     tileim=glyph(ch,title_font)
     if p==6:tileim=tileim.point(lambda x:5 if x else 0)
     a[start+k]=put(tileim,p if ch!=' ' else 0)
+  if final:
+   # The final constellation shares the pulsing menu palette.
+   # Only place stars on blank tiles outside the emblem and captions.
+   stars=[]
+   for light,size in [(2,0),(4,0),(6,0),(7,1),(7,2)]:
+    star=Image.new('L',(8,8))
+    for k in range(-size,size+1):
+     star.putpixel((3+k,3),light-2*abs(k))
+     star.putpixel((3,3+k),light-2*abs(k))
+    stars.append(put(star,6))
+   for y in range(24):
+    for x in range(32):
+     if y>12 and 3<x<28:continue
+     h=(x*461+y*563+x*y*37+y*y*71)%137
+     if h<30 and not patterns[a[32*y+x]].getbbox():
+      a[32*y+x]=stars[0 if h<12 else 1 if h<20 else 2 if h<26 else 3 if h<29 else 4]
+   caption(14,'RIKER   /   150',6)
+   caption(16,'ALL GOOD THINGS...',6)
+   caption(18,'PAST   PRESENT   FUTURE',6)
+   caption(20,'FIRE TO PLAY AGAIN',6)
+   return a
   caption(14,'F 1 8 A    /    T I - 9 9')
   caption(16,'RUN COMPLETE' if end else 'S/D 1  E/X 10  F SET  FIRE')
   caption(18,'FIRE TO PLAY AGAIN' if end else '',6)
@@ -490,8 +511,9 @@ def intro(rooms):
   return a
  a=make(False)+make(True)
  for i,r in enumerate(rooms,1):
-  for ch in (('NOELLE ' if i>130 else 'ARCTURUS ' if i>120 else 'RIFT ' if i>110 else 'BONUS ' if i>100 else '')+f"{i:02}  {r['name']}").center(32):
+  for ch in (('RIKER ' if i>140 else 'NOELLE ' if i>130 else 'ARCTURUS ' if i>120 else 'RIFT ' if i>110 else 'BONUS ' if i>100 else '')+f"{i:02}  {r['name']}").center(32):
    a.append(put(glyph(ch).point(lambda x:5 if x else 0),6 if ch!=' ' else 0))
+ a.extend(make(True,True))
  print('Title patterns',len(patterns))
  assert len(patterns)<=256
  return planes(patterns,2048)+sprite_data()+bytes(attrs).ljust(256,b'\0')+palette(1),bytes(a)

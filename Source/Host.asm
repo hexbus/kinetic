@@ -20,7 +20,7 @@
 * Assemble DSK3.HOST with option R. The GPU is a separate object.
 * The TI reads controls and plays the PSG. The F18A runs the room.
 * Bank 0 hosts the TI code. Bank 3 holds GPU code and animation.
-* Banks 4 and 5 hold the title and menu. Maps use 16-23, 26 and 27.
+* Banks 4 and 5 hold the title and menu. Maps use 16-23 and 26-29.
 * Tile sets occupy banks 1, 2, 6-15, 24 and 25.
 * Kinetic. 32 x 8K standard non-inverted ROM. No expansion RAM required.
 LEVEL  EQU  >8340
@@ -67,6 +67,7 @@ CFG    MOVB *R1+,*R8
        DEC  R2
        JNE  CFG
        CLR  @LEVEL
+       CLR  @ENCORE
        CLR  @MODE
        JMP  LOAD
 * R1 = bank-select address. R2 = ROM pointer. R3 = byte count.
@@ -154,7 +155,7 @@ STAGED MOVB @>8802,R0
        JLT  STAGED
 * Animations now live in GRAM. Finish loading the same engine in
 * every room, above the alternate board. R2 advanced during copy.
-       LI   R0,>7D60
+       LI   R0,>7E20
        BL   @ADDR
        LI   R1,>6006
        LI   R3,HIGHSZ
@@ -169,7 +170,7 @@ STAGED MOVB @>8802,R0
        BL   @XFER
        MOV  @PAGES(R4),R3
        JEQ  NOALT
-       LI   R0,>7C00
+       LI   R0,>7B60
        BL   @ADDR
        BL   @XFER
 NOALT  LI   R0,>B801
@@ -180,20 +181,30 @@ BOOTED MOVB @>8802,R0
        JLT  BOOTED
        LI   R0,>8F00
        BL   @ADDR
-       JMP  ON
+       B    @ARM
 SPLASH LI   R0,>6000
        BL   @ADDR
        LI   R1,>600A
        LI   R2,>6040
        MOV  @MODE,R0
        JEQ  FRONT
-       AI   R2,768
+       MOV  @ENCORE,R0
+       JEQ  STDEND
+       LI   R2,FINART
+       JMP  FRONT
+STDEND AI   R2,768
 FRONT  LI   R3,768
        BL   @XFER
        MOV  @MODE,R0
        JNE  CHIME
        BL   @LABEL
-CHIME  LI   R0,4
+CHIME  MOV  @ENCORE,R0
+       JEQ  NORMAL
+       CLR  @ENCORE
+       LI   R0,CODA
+       MOV  R0,@SOUND
+       JMP  ON
+NORMAL LI   R0,4
        BL   @ASK
 ON     LI   R0,>81C2
        BL   @ADDR
@@ -228,8 +239,11 @@ ADVANC INC  @LEVEL
        JEQ  ENDING
        CI   R0,130
        JEQ  ENDING
+       CI   R0,140
+       JEQ  ENDING
        CI   R0,NROOMS
        JL   RELOAD
+       SETO @ENCORE
 ENDING CLR  @LEVEL
        LI   R0,3
        MOV  R0,@MODE
@@ -250,8 +264,12 @@ MENUIN MOV  R6,R1
        CI   R0,120
        JL   TOARCT
        CI   R0,130
+       JL   TONOEL
+       CI   R0,140
        JHE  FIRST1
-       LI   R0,130
+       LI   R0,140
+       JMP  SELECT
+TONOEL LI   R0,130
        JMP  SELECT
 TOARCT LI   R0,120
        JMP  SELECT
@@ -294,7 +312,7 @@ SELECT MOV  R0,@LEVEL
        LI   R0,1
        BL   @ASK
        JMP  PULSE
-GO     EQU  $
+GO     CLR  @PASSED
        LI   R0,1
        MOV  R0,@MODE
 RELOAD B    @LOAD
@@ -316,8 +334,13 @@ ACTIVE EQU  $
        JEQ  RESET
        CLR  @MODE
        JMP  RELOAD
-RESET  ANDI R6,32
+RESET  MOV  R6,R1
+       ANDI R1,32
        JNE  RELOAD
+       MOV  @COMMS,R0
+       JEQ  POLL
+       B    @DECODE
+POLL   EQU  $
 * Only read the event after the GPU has retired its last step.
        LI   R0,>8F02
        BL   @ADDR
@@ -326,6 +349,9 @@ BUSY   MOVB @>8802,R4
        LI   R0,>8F00
        BL   @ADDR
        SRL  R4,8
+* After the fall tune, reload both boards for single-use floors.
+       CI   R4,73
+       JEQ  RELOAD
        CI   R4,72
        JNE  SUBMIT
        LI   R0,8
@@ -480,6 +506,11 @@ CFGEND EQU  $
 GLOW   DATA >086,>097,>0A8,>0B9,>0CA,>0DB,>0EC,>0FD
        DATA >4FE,>0FD,>0EC,>0DB,>0CA,>0B9,>0A8,>097
        COPY "DSK3.LEVELS"
+       COPY "DSK3.ECHO"
+RADIO  EQU  $
+       COPY "DSK3.RADIO"
+CODA   EQU  $
+       COPY "DSK3.CODA"
 WONMSG EQU  $
        COPY "DSK3.CLEAR"
 NOVDP  BL   @QUIET

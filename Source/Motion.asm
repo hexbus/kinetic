@@ -230,7 +230,13 @@ TREAD  MOV  R3,R1
        MOV  R0,*R2
        CLR  @ONICE
        SETO @REDRAW
-       LI   R0,180
+* No repair list means the hole remains until a room restart.
+       MOV  @BRIDGE,R0
+       JNE  REFILL
+       LI   R0,2
+       MOV  R0,@EVENT
+       JMP  FLOOR
+REFILL LI   R0,180
        MOV  R0,@THAW
        MOV  @EVENT,R0
        JNE  FLOOR
@@ -299,7 +305,7 @@ FLOAT  LI   R0,120
        MOV  R0,@HOVER
 GROUND DATA GRET
 * Portals preserve both velocity components. On crossing screens the
-* two maps exchange addresses, including any in-progress pair.
+* active board trades places with its neighbour in the chosen slot.
 WARP   MOV  @LAND,R0
        JNE  GROUND
        SETO @LAND
@@ -315,29 +321,38 @@ DEST   MOV  *R1+,@PX
        MOV  *R1,@PY
        MOV  @PAGES,R0
        JEQ  ARRIVE
+* At the middle board, slot zero holds the west screen and slot
+* one holds the east. Use the lower screen number for either trip.
+       MOV  @SIDE,R6
+       MOV  @FOG,R0
+       LI   R7,>0100
+       CI   R1,PORTAL+2
+       JEQ  WESTWD
+       MOV  R6,R1
+       AI   R1,352
+       SLA  R0,1
+       JMP  SWSIDE
+WESTWD AI   R6,-352
+       MOV  R6,R1
+       SRL  R0,1
+       NEG  R7
+SWSIDE MOV  R1,@SIDE
+       MOV  R0,@FOG
+       CLR  @CENTRE
+       MOV  @PAGES,R0
+       CI   R0,3
+       JNE  SLOTSW
+       A    R7,@HINT+28
+SLOTSW AI   R6,STASH
+       MOV  R6,R2
        LI   R1,BOARD
-       LI   R2,>3C00
        LI   R4,176
 SWAP   MOV  *R1,R0
        MOV  *R2,*R1+
        MOV  R0,*R2+
        DEC  R4
        JNE  SWAP
-* Keep explored tiles on both sides. The star lights both boards.
-       MOV  @FOG,R0
-       JEQ  LITALL
-       LI   R1,>0300
-       XOR  R1,R0
-       MOV  R0,@FOG
-       CLR  @CENTRE
-LITALL LI   R1,FIRST
-       LI   R2,>0400
-RELOC  MOV  *R1,R0
-       JEQ  EMPTY
-       XOR  R2,R0
-EMPTY  MOV  R0,*R1+
-       CI   R1,MISS
-       JL   RELOC
+       DATA GCALL,RELOC
 ARRIVE LI   R0,13
        MOV  R0,@EVENT
        SETO @REDRAW

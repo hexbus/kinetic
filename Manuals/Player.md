@@ -18,7 +18,7 @@ code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 Reserved.
 -->
 
-<div class="kicker">TI-99/4A &nbsp; / &nbsp; F18A &nbsp; / &nbsp; 140 ROOMS</div>
+<div class="kicker">TI-99/4A &nbsp; / &nbsp; F18A &nbsp; / &nbsp; 150 ROOMS</div>
 
 # Kinetic player’s guide
 
@@ -115,7 +115,7 @@ I tried to give you a chance to play with each new gadget before you’d need tw
 
 <div class="next kicker">KINETIC &nbsp; / &nbsp; BONUS AND RIFT</div>
 
-## How do I get to the other 40 rooms?
+## How do I get to the other 50 rooms?
 
 I left the ending at room 100. From **First Light** on the title screen, tap **F** once for **Bonus** or twice for **Rift**, then press **Fire**. Each set has its own finish. If you’ve already picked a room, **F** takes you to the beginning of the next set and eventually back to room 1.
 
@@ -137,13 +137,13 @@ The arrows in **Gradient** point downhill. Let go of the stick on one and see wh
 
 **Why won’t my silver marble move?** Starting with **Cue Ball**, you have to sink the little green marbles first. One joystick moves all of them. Try going right in **Split**. The top one drops in its pocket and stays there. Now go left for the other one. By **Quartet** you’re steering four at once. Be ready to brake when you get control of the silver one again.
 
-> **Coming back later?** Jot down the room number. You can pick it again at the title screen. To jump from room 1 to room 140, tap left once.
+> **Coming back later?** Jot down the room number. You can pick it again at the title screen. To jump from room 1 to room 150, tap left once.
 
 <div class="next kicker">KINETIC &nbsp; / &nbsp; ARCTURUS AND NOELLE</div>
 
 ## What did I do with the last 48K?
 
-Well, I used 16K of it! I liked having to go back through that door in room 2, so I put six two-screen puzzles in each of these sets. If you get stuck, hit **M** and try another one. **R** starts both sides of a room over.
+I used 16K for these two sets and 16K for Riker. I liked going back through that door in room 2, so I put six two-screen puzzles in each of these sets. **R** starts both sides over.
 
 ### Arcturus · 121–130
 
@@ -159,10 +159,38 @@ See that purple spiral on the right? Find the coin, open the lock and bump a que
 
 Tap **F** four times from room 1. If you’re already in Arcturus, once will do it.
 
-<div class="shots challenge"><img width="48%" src="screens/room-131-east.png" alt="Part of the second screen uncovered in Night Shift"><img width="48%" src="screens/light-wave.png" alt="A glass bridge breaking up behind the marble in Lights Out"></div>
+<div class="shots challenge"><img width="48%" src="screens/room-131-east.png" alt="Part of the second screen uncovered in First Sight"><img width="48%" src="screens/light-wave.png" alt="A glass bridge breaking up behind the marble in Glass Heart"></div>
 
-In **Night Shift** I’ve given you a little bit of light around the marble. Take a look around and come back through the spiral. See how much of the first screen you can still see?
+In **First Sight**, look around and come back through the spiral. See how much of the first screen you can still see?
 
-**Lights Out** is the one I’d try with the sound up. When you hear that first crack, you might want to let go of the brake! If you fall, the glass comes back and you can still see where you’ve been.
+Turn up the sound in **Glass Heart**. When you hear that first crack, you might want to let go of the brake!
 
-**Last Call** gave me a few fits. Count the bridges before you head across. I gave you just enough.
+In **Cold Feet** and **Trust Fall** the light follows you. By **Forever Yours** you can barely see the next square. You can stop on a cracked tile. Once you roll off, it’s gone. Save a way back!
+
+<div class="next kicker">KINETIC &nbsp; / &nbsp; RIKER</div>
+
+## How about one more screen?
+
+Tap **F** five times from room 1 and hit **Fire**. You’re in **First Contact**, room 141. I put three screens in every one of the last ten rooms. Look in the lower right corner to see which one you’re on.
+
+<div class="shots"><img width="48%" src="screens/room-141-page-3.png" alt="The third screen of First Contact with two pairs matched"><img width="48%" src="screens/room-145-page-2.png" alt="The second screen of 5 of 10 with a row of lights above the wall"></div>
+
+**What’s that little face next to FIRST CONTACT?** That’s my attempt at drawing a coin in eight pixels! The 1 beside it means I’ve got one left. The blue hammer came from the second screen. Just bump the cracked wall with it. I let you keep the hammer.
+
+### Where did I see the other one?
+
+Try bumping a question mark on the first screen and taking the spiral on the right. Go all the way across the middle screen and take the next one. Your first pick is still open. If you guess wrong, go back through the spirals on the left and have another look.
+
+**5 of 10** has five locks. I even gave you five coins. I counted them twice.
+
+### Do I have to do all that in the dark?
+
+You do in **Nagilum**. Take your time coming out of a spiral. You’re still rolling at the same speed you went in. I’d keep a thumb on the fire button.
+
+### All Good Things...
+
+If you’d like to skip ahead to room 150, tap **left once** from room 1 and hit **Fire**. Wait for the TI to finish playing the signal. When it asks you to repeat it, tap out the directions on joystick 1 or use **E, X, S and D**. Let the stick come back to center between taps, even if the next arrow points the same way.
+
+Miss one? I’ll play it again. You can also hit **Fire** to hear it again. Once you’ve got it, you can fall in a hole or hit **R** without having to do it over. Going back to the title screen is another story.
+
+> **Past, Present and Future.** Count how many trips you’ll have to make before you use up a bridge. And leave the sound turned up for the last pair. I saved a little something for the end.

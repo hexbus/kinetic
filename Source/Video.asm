@@ -81,6 +81,8 @@ LINE   LI   R5,16
 TILE   MOV  *R1+,R3
        MOV  @FOG,R0
        JEQ  SEEN
+       MOV  @LAMP,R7
+       JNE  NARROW
        MOVB *R8,R6
        COC  R0,R6
        JEQ  SEEN
@@ -96,6 +98,25 @@ TILE   MOV  *R1+,R3
        JH   DARK
        SOCB @FOG,*R8
        JMP  SEEN
+* Leave the green lanes lit until play returns to the silver ball.
+* Use distance from its current square. Never set a visited bit.
+NARROW MOV  @REMAIN,R0
+       JNE  SEEN
+       MOV  @WON,R0
+       JNE  SEEN
+       MOV  R4,R6
+       S    @CY,R6
+       ABS  R6
+       CI   R6,1
+       JH   DARK
+       MOV  R5,R0
+       S    @CX,R0
+       ABS  R0
+       CI   R7,2
+       JNE  SQUARE
+       A    R6,R0
+SQUARE CI   R0,1
+       JLE  SEEN
 DARK   CLR  *R2
        CLR  @32(R2)
        JMP  ADVANC
