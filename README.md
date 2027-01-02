@@ -31,7 +31,9 @@ I was watching somebody play [OxyD Magnum](https://youtu.be/Y5vDmzpOvLc) and got
 
 ## Want to try it?
 
-[Download KINETIC8.bin (v0.2.1, 150 rooms)](https://github.com/hexbus/kinetic/releases/download/v0.2.1/KINETIC8.bin) · [Player’s guide](Manuals/Player.pdf) · [Source and objects](https://github.com/hexbus/kinetic/archive/refs/heads/main.zip) · [Build instructions](Start.txt)
+[Download KINETIC8.bin (v0.2.2, 150 rooms)](https://github.com/hexbus/kinetic/releases/download/v0.2.2/KINETIC8.bin) · [Player’s guide](Manuals/Player.pdf) · [Source, TI disks and manuals](https://github.com/hexbus/kinetic/releases/download/v0.2.2/Kinetic-EA.zip) · [Build instructions](Start.txt)
+
+**Already playing v0.2.1?** You’re all set. I changed how I assemble the game in v0.2.2. The cartridge is identical, right down to the last byte.
 
 Load **KINETIC8.bin** as a non-inverted, bank-switched cartridge. In JS99’er, turn on the F18A. Select **KINETIC** from the TI menu and tap **S** at room 1. You should see **150**. If you see **120**, grab the cartridge above.
 
@@ -67,7 +69,7 @@ Tap **F** on the title screen for the next set. After Riker you’re back at roo
   <img src="Manuals/screens/rift-118.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Room 118, Quartet, with four green marbles controlled by one joystick">
 </p>
 
-In **Manifold** I’ve finally got the pipe connected. In **Quartet** I’ve got four marbles and one joystick. [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.2.1/Kinetic-Rift.mp4).
+In **Manifold** I’ve finally got the pipe connected. In **Quartet** I’ve got four marbles and one joystick. [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.2.2/Kinetic-Rift.mp4).
 
 <p align="center">
   <img src="Manuals/screens/room-121.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Star Ferry with the purple spiral leading to the other screen">
@@ -85,9 +87,16 @@ Every room in **Riker** has three screens. Bump a question mark in **First Conta
 
 ## Can I assemble it on the TI?
 
-You’ll need the **32K expansion** if you want to assemble the source on the TI with Editor/Assembler. I used that setup in JS99’er for all 31 modules, including the F18A code. The cartridge matched my cross-assembled version byte for byte. Kinetic runs on my TI, too. I tested all 150 rooms with scripted controls in JS99’er.
+Yep! I wanted to type in **one filename** and let the TI do the rest. Take a look at [MAIN](Source/Main.asm). Those are good old TI `COPY` statements. Even the code that runs on the F18A goes through TI’s assembler.
 
-[Source guide](Manuals/Source.pdf) · [Assembly source](Source) · [Four TI disks](Disks) · [Room maps](Maps)
+Unzip **Kinetic-EA.zip** and follow [Start.txt](Start.txt) for the disk swaps. You’ll need **32K expansion RAM to assemble it** and room for an 847,280-byte object file. In Editor/Assembler option **2**, assemble **DSK2.MAIN** to **DSK3.OBJECT**. Leave the listing blank and use **R**. When you get `0000 ERRORS`, pick one way to finish.
+
+* **On the TI** I use option **3** to load **DSK2.SAVELARGE** from the included [SAVER disk](Disks/Saver.dsk). Run **SAVELG**, choose **A** for automatic placement and answer **Y** for 256K with the bank copy.
+* **On the computer** I save the disk with OBJECT as **MyBuild.dsk** and run `py pack.py MyBuild.dsk`. If you just want to try it, run `py pack.py` and it’ll use the copy I already assembled. On a Mac or Linux use `python3` in place of `py`.
+
+I compared all 32 banks from [SAVELARGE](https://github.com/hexbus/savelarge) in JS99’er with the ones from the packer. They match. I’ve played Kinetic on my TI. I’ve tested the new assembly process in JS99’er so far.
+
+[Source guide](Manuals/Source.pdf) · [Bank and room directory](BankMap.txt) · [TI disks](Disks) · [Room maps](Maps)
 
 ## Commercial cartridge sales
 

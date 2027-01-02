@@ -1,0 +1,28 @@
+Kinetic v0.2.1    Checking the original 31 E/A 3 objects
+
+For a new build, follow Start.txt and choose A. This optional test
+uses L because the old set keeps the GPU code and animation in
+separate files, and most banks leave out the cartridge header.
+
+I mount Test/Original.dsk as DSK1, Disks/Saver.dsk as DSK2 and a
+fresh writable copy of Disks/Work.dsk as DSK3. I use the Generic
+controller in JS99'er and 32K expansion RAM.
+
+Select E/A 3. Enter DSK2.SAVELARGE, press Enter again for the next
+file, then enter SAVELG as the program name. At the input prompts
+enter these answers in order. The two-digit answers finish a series.
+
+    DSK1.HOST
+    DSK1.BANK01
+    02
+    DSK1.GPU
+    DSK1.ANIM
+    DSK1.BANK04
+    29
+
+Press Enter at the next blank prompt. Use DSK3.KINETIC8 as output,
+choose L and enter DSK1.SPLIT for the layout. Confirm 256K with Y.
+
+SPLIT.txt is a readable copy of the layout on Original.dsk. I saved
+the comparisons with the release in combined.csv for MAIN and split.csv
+for the original files. All 32 banks should show zero differences.

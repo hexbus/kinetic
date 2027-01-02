@@ -16,8 +16,6 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Anim cartridge data. Assemble separately.
-       AORG >6040
        DATA >FF83,>BFBF,>BFBF,>FEFD,>FEC2,>FAFA,>FEFE,>7EBE
        DATA >FDFE,>BFBF,>9FFF,>FF00,>BE7E,>FEFE,>FAFE,>FE00
        DATA >FF7C,>4040,>4040,>0103,>003C,>0404,>0000,>80C0
@@ -138,4 +136,3 @@
        DATA >0D0D,>0D0D,>0F0F,>0F0D,>B0B0,>B0B0,>F0F0,>F0B0
        DATA >0303,>0303,>0303,>0303,>C0C0,>C0C0,>C0C0,>C0C0
        DATA >0303,>0303,>0303,>0303,>C0C0,>C0C0,>C0C0,>C0C0
-       END

@@ -16,11 +16,14 @@
 # code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 # Reserved.
 #
-"""Run py build.py to assemble a non-inverted TI cartridge."""
-import json,struct,os,subprocess,shutil,sys,textwrap,tempfile
+"""Cross-assemble MAIN. Use --source for assembly edits, or regenerate from Maps."""
+import json,struct,os,subprocess,shutil,sys,tempfile
 from pathlib import Path
-import art
 base=Path(__file__).resolve().parent
+sys.path.insert(0,str(base.parent))
+from pack import main_object
+if sys.argv[1:] not in ([],['--source']):
+ raise SystemExit('Usage: py Build/build.py [--source]')
 # Accept an explicit xas99.py, a PATH install or a sibling xdt99 checkout.
 xas=os.environ.get('XAS99') or shutil.which('xas99.py')
 if xas:
@@ -30,57 +33,62 @@ else:
 if xas is None or not xas.is_file():
  raise SystemExit('Set XAS99 to the full path of xas99.py from xdt99.')
 os.chdir(base)
-# The released ZIP keeps the editable maps and assembly beside Build.
-bundle=not (base/'asm').is_dir()
-maps=base.parent/'Maps' if bundle else base
-originals=base.parent/'Source' if bundle else base/'asm'
-out=base/'Output' if bundle else base.parents[1]/'output/kinetic-150'
+maps=base.parent/'Maps'
+originals=base.parent/'Source'
+out=base/'Output'
 out.mkdir(parents=True,exist_ok=True)
 source=out/'Source'
 source.mkdir(exist_ok=True)
 notice=Path('NOTICE.txt').read_text(encoding='ascii').splitlines()
 header=''.join('* '+line+'\n' for line in notice)+'*\n'
-license_path=(base.parent/'LICENSE.txt') if bundle else base/'LICENSE'
-license_text=license_path.read_text(encoding='utf-8')
-credit='(c) 2026 GitHub.com/hexbus'
-assert 'Attribution Copyright Notice: '+credit+'\n' in license_text
-assert 'Display of Attribution Information is required in Larger Works' in license_text
-assert credit in Path('art.py').read_text(encoding='utf-8')
-shutil.copyfile(license_path,out/'LICENSE.txt')
-# Display/Variable 80 requires short ASCII records. Preserve the legal text.
-plain=license_text.translate(str.maketrans({'\u201c':'"', '\u201d':'"', '\u2019':"'"}))
-records=[r for l in plain.splitlines() for r in (textwrap.wrap(l,78,break_on_hyphens=False) or [' '])]
-assert ' '.join(' '.join(records).split())==' '.join(plain.split())
-(out/'LICENSE.dv80').write_text('\n'.join(records)+'\n',encoding='ascii')
+shutil.copyfile(base.parent/'LICENSE.txt',out/'LICENSE.txt')
 for file in originals.glob('*.asm'):
  if not file.read_text(encoding='ascii').startswith(header):
   raise ValueError(f'Missing Exhibit A in {file.name}')
  shutil.copyfile(file,source/file.name)
 
-def data_file(stem, raw=None, folder=source):
- """Generate TI DATA statements, at most eight words per source record."""
- standalone=raw is not None
- if not standalone:raw=(out/(stem+'.bin')).read_bytes()
- rows=['* '+stem.title()+' data. Included from the game source on DSK3.']
- if standalone:
-  rows=['* '+stem.title()+' cartridge data. Assemble separately.','       AORG >6040']
- for i in range(0,len(raw),16):
-  words=struct.iter_unpack('>H',raw[i:i+16])
-  rows.append('       DATA '+','.join(f'>{w:04X}' for w, in words))
- if standalone:rows.append('       END')
- (folder/(stem.title()+'.asm')).write_text(header+'\n'.join(rows)+'\n')
-
-def assemble(stem):
- # Strict TI syntax, R symbols, no F18A-specific assembler extension.
- # TI filenames are case insensitive. Use uppercase aliases for COPY
- # so the same sources also assemble on case-sensitive filesystems.
+def assemble():
+ # Preserve the ordered AORG records, including each return to >6000.
+ # xas99 expects uppercase COPY filenames on case-sensitive systems.
+ obj=out/'MAIN.obj'
  with tempfile.TemporaryDirectory(dir=out) as work:
   for file in source.glob('*.asm'):
    shutil.copyfile(file,Path(work)/file.name.upper())
-  subprocess.run([sys.executable,xas,'-s','-R','-b',stem.upper()+'.ASM',
-                  '-L',out/(stem+'.lst'),'-o',out/(stem+'.bin')],
-                 cwd=work,check=True)
- return (out/(stem+'.bin')).read_bytes()
+  subprocess.run([sys.executable,xas,'-s','-R','MAIN.ASM',
+                  '-L',out/'MAIN.lst','-o',obj],cwd=work,check=True)
+ # Some xas99 versions grow the sequence field to five characters at
+ # record 10000. Normalize only that field. Never change the tag stream.
+ data=obj.read_bytes()
+ first=9999*80
+ if len(data)>first and data[first+76:first+81]==b'10000':
+  tail=data[first:]
+  if len(tail)%81 or any(tail[i+76:i+81]!=str(10000+i//81).encode()
+                        for i in range(0,len(tail),81)):
+   raise ValueError('Unexpected xas99 record numbering')
+  obj.write_bytes(data[:first]+b''.join(tail[i:i+76]+tail[i+77:i+81]
+                                      for i in range(0,len(tail),81)))
+ rom=main_object(obj)
+ (out/'KINETIC8.bin').write_bytes(rom)
+ print('Built',len(rom)//8192,'banks in',out/'KINETIC8.bin')
+
+if '--source' in sys.argv:
+ assemble()
+ sys.exit(0)
+
+import art
+def data_file(stem, raw=None):
+ """Generate an include for MAIN in the output tree only."""
+ if raw is None:raw=(out/(stem+'.bin')).read_bytes()
+ rows=[]
+ if stem.startswith('Bank'):
+  rows.append('* Cartridge bank '+stem[4:]+'. Included from MAIN.')
+ elif stem!='anim':
+  rows.append('* '+stem.title()+' data. Included from MAIN.')
+ for i in range(0,len(raw),16):
+  words=struct.iter_unpack('>H',raw[i:i+16])
+  rows.append('       DATA '+','.join(f'>{w:04X}' for w, in words))
+ (source/(stem.title()+'.asm')).write_text(header+'\n'.join(rows)+'\n')
+
 def room(r,i):
  pages=[r[key] for key in ('map','next','last') if key in r]
  if 'last' in r:
@@ -215,16 +223,6 @@ def coda():
 subprocess.run(['node','sound.cjs',str(out/'sound.bin')],check=True)
 (out/'anim.bin').write_bytes(art.animation())
 for name in ['debug','ready','clear','sound','radio','coda']:data_file(name)
-gpu=assemble('gpu')
-# During startup board RAM temporarily holds animation frames. The GPU
-# moves them to GRAM before the host writes the upper code and room.
-low_size=0x3800-0x2400
-high_offset=0x3e20-0x2400
-if any(gpu[low_size:high_offset]) or not high_offset<len(gpu)<=0x4000-0x2400:
- raise ValueError('GPU code overlaps the room data or extends past VRAM')
-startup=gpu[:low_size]+(out/'anim.bin').read_bytes()
-high=gpu[high_offset:]
-assert len(startup)<=0x4000-0x2400
 # Fit 15 room records in each 8K bank after the common startup stub.
 def words(name,values):
  return ''.join((name if i==0 else '      ')+' data '+','.join('>'+format(x,'04x') for x in values[i:i+8])+'\n' for i in range(0,len(values),8))
@@ -245,7 +243,7 @@ assert len(packed)==12
 theme_banks=[None,1,2,*range(6,16),24,25]
 directory=words('levels',[0x6000+2*theme_banks[r['tiles']] for r in rooms])
 directory+=words('banks',banks)+words('offset',offsets)+words('pages',[len(d)-512 for d in records])
-(source/'Levels.asm').write_text(header+(f'highsz equ {len(high)}\ngpusiz equ {len(startup)}\nnrooms equ {len(rooms)}\nsiglvl equ {signal_level}\nfinart equ >{0x6040+1536+32*len(rooms):04x}\n'+directory).upper())
+(source/'Levels.asm').write_text(header+(f'nrooms equ {len(rooms)}\nsiglvl equ {signal_level}\nfinart equ >{0x6040+1536+32*len(rooms):04x}\n'+directory).upper())
 (out/'warn.bin').write_bytes(art.text('         F18A REQUIRED'))
 # The stock VDP uses one bit per pixel. Merge all three F18A planes
 # so the darker bottom rows of the shaded letters survive the conversion.
@@ -253,26 +251,13 @@ theme1=art.tiles(1)
 stock_font=bytes(a|b|c for a,b,c in zip(theme1[:512],theme1[2048:2560],theme1[4096:4608]))
 (out/'font.bin').write_bytes(stock_font)
 for name in ['warn','font']:data_file(name)
-host=assemble('host')
-assert len(host)<=8192
-print('Host / shared GPU low / high bytes',len(host),len(gpu[:low_size].rstrip(bytes(1))),len(high))
 splash,menus=art.intro(rooms)
-# Banks 28 and 29 go on the source disk to keep Assets3 under 360K.
-# Bank 3 is built from the GPU object and the animation data on DSK3.
-data_file('anim',(out/'anim.bin').read_bytes())
-volumes=[out/('Assets'+str(i)) for i in range(1,4)]
-for volume in volumes:volume.mkdir(exist_ok=True)
-banks=[host.ljust(8192,b'\0')]
-for chunk in [theme1,art.tiles(2),startup+high,splash,menus,*map(art.tiles,range(3,13))]+packed[:8]+[art.tiles(13),art.tiles(14)]+packed[8:]:
+data_file('anim')
+# Banks 00 and 03 are supplied by MAIN itself.
+payloads=[theme1,art.tiles(2),None,splash,menus,*map(art.tiles,range(3,13)),
+          *packed[:8],art.tiles(13),art.tiles(14),*packed[8:]]
+for bank,chunk in enumerate(payloads,1):
+ if chunk is None:continue
  assert len(chunk)<=8128
- bank=len(banks)
- if bank!=3:
-  disk=min(2,(bank-1-int(bank>3))//8)
-  data_file(f'Bank{bank:02}',chunk,source if bank>=28 else volumes[disk])
- banks.append(host[:64]+bytes(chunk).ljust(8128,b'\0'))
-while len(banks)&(len(banks)-1):banks.append(banks[0])
-rom=b''.join(banks)
-if len(rom)>=512*1024:raise ValueError('Compact Kinetic must remain strictly under 512 KiB')
-(out/'KINETIC8.bin').write_bytes(rom)
-print('Built',len(banks),'banks')
-
+ data_file(f'Bank{bank:02}',chunk)
+assemble()

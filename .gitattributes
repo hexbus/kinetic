@@ -3,3 +3,7 @@
 *.dsk binary
 *.pdf binary
 *.png binary
+DSK2/* binary
+SCS1/* binary
+IDE1/* binary
+TIPI/KINETIC/* binary

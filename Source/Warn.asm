@@ -16,6 +16,6 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Warn data. Included from the game source on DSK3.
+* Warn data. Included from MAIN.
        DATA >0000,>0000,>0000,>0000,>0026,>1118,>2100,>3225
        DATA >3135,>2932,>2524,>0000,>0000,>0000,>0000,>0000

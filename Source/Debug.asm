@@ -16,6 +16,6 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Debug data. Included from the game source on DSK3.
+* Debug data. Included from MAIN.
        DATA >2730,>3500,>1010,>1010,>0000,>3800,>1010,>1010
        DATA >0000,>3900,>1010,>1010,>0000,>2800,>1010,>1010

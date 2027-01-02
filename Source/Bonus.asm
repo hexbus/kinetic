@@ -30,15 +30,15 @@ SLOTS  EQU  >1ED6
 BAG    EQU  >1ED8
 * Four grades add downhill acceleration. Braking bypasses this routine.
 SLOPE  CI   R4,68
-       JL   LEVEL
+       JL   GLEVEL
        CI   R4,71
-       JH   LEVEL
+       JH   GLEVEL
        MOV  R4,R1
        AI   R1,-68
        SLA  R1,1
        A    @GRADEX(R1),R5
        A    @GRADEY(R1),R6
-LEVEL  DATA GRET
+GLEVEL  DATA GRET
 GRADEX DATA 14,0,-14,0
 GRADEY DATA 0,14,0,-14
 *
@@ -77,7 +77,7 @@ ROLLON MOV  @MOVING,R4
        CI   R6,87
        JEQ  SPLIT
        CI   R6,3
-       JEQ  SPLASH
+       JEQ  GSPLSH
        CI   R6,10
        JH   STOPIT
        MOV  @PX,R1
@@ -94,7 +94,7 @@ ROLLON MOV  @MOVING,R4
        MOV  R0,@PERIOD
        SETO @REDRAW
 STILL  DATA GRET
-SPLASH LI   R0,22
+GSPLSH LI   R0,22
        MOV  R0,*R5
        CLR  *R4
        JMP  HALTED

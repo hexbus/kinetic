@@ -16,7 +16,7 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Coda data. Included from the game source on DSK3.
+* Coda data. Included from MAIN.
        DATA >0383,>1593,>0003,>A20E,>B500,>03C6,>2AD7,>0000
        DATA >0396,>B8DA,>0000,>0003,>96B8,>DA00,>039F,>BFDF
        DATA >038D,>1193,>0003,>A20E,>B500,>03CB,>23D7,>0000

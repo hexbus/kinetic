@@ -17,7 +17,6 @@
 * Reserved.
 *
 * (c) 2026 GitHub.com/hexbus
-* Assemble DSK3.HOST with option R. The GPU is a separate object.
 * The TI reads controls and plays the PSG. The F18A runs the room.
 * Bank 0 hosts the TI code. Bank 3 holds GPU code and animation.
 * Banks 4 and 5 hold the title and menu. Maps use 16-23 and 26-29.
@@ -31,17 +30,6 @@ COUNT  EQU  >8348
 MODE   EQU  >834A
 DELAY  EQU  >834C
 XFER   EQU  >8380
-       AORG >6000
-       DATA >AA01,0,0,MENU,0,0,0,0
-MENU   DATA 0,ENTRY
-       BYTE 7
-       TEXT 'KINETIC'
-       EVEN
-ENTRY  LIMI 0
-       LWPI >8300
-       MOVB R0,@>6000
-       JMP  START
-       AORG >6040
 START  LI   R8,>8C02
        LI   R9,>8C00
        LI   R10,>8400
@@ -138,10 +126,13 @@ ART    LI   R2,>6040
        JEQ  SPLASH
        CI   R0,3
        JEQ  SPLASH
+* See bank 03 in MAIN. Copy ROMLOW through the end of ANIM.
+* >6400 selects a VRAM write at >2400. BOARD is >3800.
+* That is where the GPU expects the first animation word.
        LI   R0,>6400
        BL   @ADDR
        LI   R1,>6006
-       LI   R2,>6040
+       LI   R2,ROMLOW
        LI   R3,GPUSIZ
        BL   @XFER
 * Stage animation frames in GPU RAM before their buffer is reused.
@@ -505,60 +496,3 @@ CONFIG BYTE >82,>81,0,>80,8,>82,>8C,>83
 CFGEND EQU  $
 GLOW   DATA >086,>097,>0A8,>0B9,>0CA,>0DB,>0EC,>0FD
        DATA >4FE,>0FD,>0EC,>0DB,>0CA,>0B9,>0A8,>097
-       COPY "DSK3.LEVELS"
-       COPY "DSK3.ECHO"
-RADIO  EQU  $
-       COPY "DSK3.RADIO"
-CODA   EQU  $
-       COPY "DSK3.CODA"
-WONMSG EQU  $
-       COPY "DSK3.CLEAR"
-NOVDP  BL   @QUIET
-       LI   R1,STOCK
-       LI   R2,16
-STINIT MOVB *R1+,*R8
-       DEC  R2
-       JNE  STINIT
-       LI   R0,>4000
-       BL   @ADDR
-       CLR  R1
-       LI   R2,768
-ERASE  MOVB R1,*R9
-       DEC  R2
-       JNE  ERASE
-       LI   R1,>F100
-       LI   R2,32
-INK    MOVB R1,*R9
-       DEC  R2
-       JNE  INK
-       LI   R0,>4380
-       BL   @ADDR
-       LI   R1,>D000
-       MOVB R1,*R9
-       LI   R0,>4800
-       BL   @ADDR
-       LI   R1,FONT
-       LI   R2,512
-GLYPH  MOVB *R1+,*R9
-       DEC  R2
-       JNE  GLYPH
-       LI   R0,>4160
-       BL   @ADDR
-       LI   R1,WARNTX
-       LI   R2,32
-WARN   MOVB *R1+,*R9
-       DEC  R2
-       JNE  WARN
-       LI   R0,>81C0
-       BL   @ADDR
-HALT   JMP  HALT
-STOCK  BYTE 0,>80,>80,>81,0,>82,12,>83
-       BYTE 1,>84,7,>85,0,>86,>01,>87
-WARNTX EQU  $
-       COPY "DSK3.WARN"
-FONT   EQU  $
-       COPY "DSK3.FONT"
-SOUNDS EQU  $
-       COPY "DSK3.SOUND"
-       END
-*

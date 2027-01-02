@@ -23,10 +23,10 @@ AXIS   MOV  @4(R8),R10
        A    R10,R4
        MOV  R4,R5
        MOV  R10,R10
-       JLT  BACK
+       JLT  GBACK
        AI   R5,768
        JMP  EDGES
-BACK   AI   R5,-768
+GBACK   AI   R5,-768
 EDGES  MOV  *R9,R6
        AI   R6,-560
        DATA GCALL,TEST
@@ -122,9 +122,9 @@ TOUCH  MOV  R3,@LAST
        B    @SPRING
 SOFTER EQU  $
        CI   R7,68
-       JL   STOCK
+       JL   GSTOCK
        B    @ACTION
-STOCK  EQU  $
+GSTOCK  EQU  $
        CI   R7,48
        JL   SIMPLE
        B    @DEVICE
@@ -153,11 +153,11 @@ LATCH  MOV  R0,*R3
        JMP  CHANGE
 WALL   ABS  R10
        CI   R10,56
-       JL   QUIET
+       JL   GQUIET
        MOV  @EVENT,R0
-       JNE  QUIET
+       JNE  GQUIET
        MOV  @COOL,R0
-       JNE  QUIET
+       JNE  GQUIET
        LI   R0,14
        CI   R7,18
        JEQ  CLACK
@@ -170,7 +170,7 @@ WALL   ABS  R10
 CLACK  MOV  R0,@EVENT
        LI   R0,10
        MOV  R0,@COOL
-QUIET  DATA GRET
+GQUIET  DATA GRET
 *
 BOX    CI   R8,PX
        JNE  WALL
@@ -201,7 +201,7 @@ FLIP   MOV  @OPEN,R0
        MOV  R0,@EVENT
        JMP  CHANGE
 STONE  MOV  @MISS,R0
-       JNE  QUIET
+       JNE  GQUIET
        AI   R7,3
        MOV  R7,*R3
        MOV  @FIRST,R1

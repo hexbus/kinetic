@@ -16,8 +16,6 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-HIGHSZ EQU 444
-GPUSIZ EQU 7040
 NROOMS EQU 150
 SIGLVL EQU 149
 FINART EQU >7900

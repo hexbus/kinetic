@@ -16,8 +16,7 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Bank28 cartridge data. Assemble separately.
-       AORG >6040
+* Cartridge bank 28. Included from MAIN.
        DATA >0011,>0010,>0010,>0012,>0010,>0010,>0011,>0010
        DATA >0010,>0012,>0011,>0010,>0010,>0012,>0010,>0011
        DATA >0010,>000A,>0009,>0009,>0009,>0010,>000A,>0009
@@ -474,4 +473,3 @@
        DATA >0001,>0000,>0000,>0010,>0008,>0000,>0000,>0010
        DATA >0011,>0010,>0010,>0012,>0010,>0010,>0011,>0010
        DATA >0010,>0012,>0011,>0010,>0010,>0012,>0010,>0011
-       END

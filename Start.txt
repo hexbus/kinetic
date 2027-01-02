@@ -1,55 +1,82 @@
-KINETIC   TI-99/4A + F18A   (c) 2026 GitHub.com/hexbus
+KINETIC    TI-99/4A + F18A    (c) 2026 GitHub.com/hexbus
+Building the v0.2.2 cartridge with TI Editor/Assembler
 
-I started out wondering how much of a marble game I could get the F18A
-to do for me. Two rooms turned into 150 and the whole thing still fits
-in a 256K cartridge!
+I assemble MAIN once. Then I can save the cartridge on my TI or use
+pack.py on my computer. Either way I get the same 256K cartridge.
 
-How do I play it?
+Just want to try the packer? I included my assembled OBJECT on
+Test/Assembled.dsk. Run py pack.py from this folder to make KINETIC8.bin.
+Use python3 instead of py on a Mac or Linux. Save your old .bin first.
 
-Unzip this file. I've included the 31 assembled object files, so if you
-have Python 3 you can make the cartridge without assembling anything.
-From the folder where you found this file, run py pack.py on Windows or
-python3 pack.py on other systems. Save any old KINETIC8.bin first.
+You'll need 32K expansion RAM to assemble it on the TI.
+You can play without it.
+I used JS99'er with the Generic disk controller. The disks are 1,440 KiB.
+Keep Work.dsk blank so you can use a fresh copy for each step.
 
-Load KINETIC8.bin as a non-inverted cartridge with the F18A enabled.
-Pick KINETIC on the TI menu and press Fire. I walk you through the first
-two rooms in Manuals/Player.pdf. There's a little trick to the second one.
-Tap F on the title screen to pick the next set. See page 1 of the
-player's guide for the shortcuts, including rooms 130, 140 and 150.
+1. Assemble the game
 
-Can I assemble it with TI's Editor/Assembler?
+    DSK1   Your TI Editor/Assembler Part A disk
+    DSK2   Disks/Kinetic.dsk
+    DSK3   A writable copy of Disks/Work.dsk
 
-Yes, even the part that runs on the F18A. Take a look at Manuals/Source.pdf.
-I show you how I did it and how to change a room on one of the disks.
-If you've already put your new object in Objects, run the same pack.py
-command you used to make the original cartridge.
+Choose 2 (Assemble).
 
-What if I want to work on the PC?
+    Source file      DSK2.MAIN
+    Object file      DSK3.OBJECT
+    Listing          Press Enter
+    Options          R
 
-For my cross-build I use Python 3 with Pillow, Node.js and xdt99. Set
-XAS99 to the full path of xas99.py and run py Build/build.py from this
-folder. The script reads Source, Maps and Build and puts the new cartridge
-in Build/Output/KINETIC8.bin. It generates the tables, artwork and sounds
-again, so I make my changes in the input files. If you've changed a TI
-object file instead, stick with pack.py.
+Wait for 0000 ERRORS. Keep the DSK3 disk. It now holds the whole game.
 
-Commercial cartridge sales
+2. Pick one way to make the cartridge
 
-If you're planning to make Kinetic cartridges for sale, I'd appreciate
-it if you'd open an issue on GitHub first and let me know how to reach
-you. Issues are public, so a GitHub handle is fine. This is a courtesy
-request and doesn't change the terms of CPAL 1.0.
+On the computer
 
+Save the disk from step 1 as MyBuild.dsk. Run py pack.py MyBuild.dsk.
+If you transferred OBJECT as a TIFILES file, use py pack.py OBJECT.
+That's it. You'll find KINETIC8.bin in the current folder.
+
+On the TI
+
+    DSK1   The disk with OBJECT from step 1
+    DSK2   Disks/Saver.dsk
+    DSK3   A fresh writable copy of Disks/Work.dsk
+
+Choose 3 (Load and Run). Enter DSK2.SAVELARGE, press Enter again at
+the next filename prompt, then enter SAVELG as the program name.
+
+    Input file       DSK1.OBJECT
+    Next file        Press Enter
+    New output       DSK3.KINETIC8
+    Mode             A
+    256K with copy   Y
+
+When you see SAVELARGE COMPLETE, DSK3.KINETIC8 holds the 256K cartridge.
+I checked all 32 banks against the released ROM. They match byte for byte.
+
+Use the included Saver.dsk. Look for A AUTO on the menu.
+
+Other storage devices
+
+I included TI files for TIPI.KINETIC.MAIN, SCS1.MAIN, IDE1.MAIN and
+DSK2.MAIN. Use the matching folder and a TIFILES-aware transfer tool.
+Allow 3 MiB free for the build, including 1 MiB for OBJECT. SAVELG uses
+DSK1 through DSK3, so make OBJECT available as DSK1.OBJECT for step 2.
+I tested the disk build in JS99'er. Physical devices remain untested.
+
+Exporting the TI result as a .bin file
+
+Save the finished DSK3 as Result.dsk. To export the cartridge bytes
+without the TI file header, run this in the folder with media.py.
+
+    py media.py export Result.dsk KINETIC8 KINETIC8.bin
+
+On a Mac or Linux use python3 in place of py. Choose a new output name.
+
+Editing the game
+
+Start with Source/Main.asm. BankMap.txt (BANKMAP on the TI) lists all
+150 rooms and explains how MAIN calculates the F18A addresses in bank 03.
+See Manuals/Source.pdf for the walkthrough. See NOTICE.txt and LICENSE.txt for credits.
+If you plan to sell cartridges, I'd appreciate a note first as a courtesy.
 https://github.com/hexbus/kinetic/issues/new
-
-Where's the source?
-
-I've included my complete Kinetic source in this archive along with the
-objects. I'm making it available under the Common Public Attribution
-License 1.0. See LICENSE.txt and Exhibits A and B. Exhibit B requires
-prominent credit at startup for (c) 2026 GitHub.com/hexbus, including
-in Larger Works. You'll also find LICENSE on each of the four TI disks.
-For files that can't take comments, I've included NOTICE.txt alongside.
-
-The external tools, system software and third-party material keep their
-own license terms.

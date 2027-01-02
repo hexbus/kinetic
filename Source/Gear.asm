@@ -50,12 +50,12 @@ DEVICE CI   R7,49
        MOV  @WALLET,R0
        JEQ  KNOCK
        DEC  @WALLET
-       JMP  ERASE
+       JMP  GERASE
 ROCK   CI   R7,51
        JNE  BLAST
        MOV  @MALLET,R0
        JEQ  KNOCK
-ERASE  CLR  *R3
+GERASE  CLR  *R3
        LI   R0,7
        JMP  SIGNAL
 KNOCK  B    @WALL
@@ -146,7 +146,7 @@ UNLIT  MOV  R4,R4
        LI   R1,BOARD
 FIND   MOV  *R1+,R0
        CI   R0,64
-       JEQ  CLICK
+       JEQ  GCLICK
        CI   R1,HUD
        JL   FIND
        DATA GCALL,UNLOCK
@@ -154,21 +154,21 @@ FIND   MOV  *R1+,R0
 PLUS   DATA 0,-2,2,-32,32
 PHASE  LI   R4,62
        LI   R5,63
-       JMP  SCAN
+       JMP  GSCAN
 REV    LI   R4,53
        LI   R5,56
-SCAN   LI   R1,BOARD
+GSCAN   LI   R1,BOARD
 TOG    MOV  *R1,R0
        C    R0,R4
        JL   SKIPIT
        C    R0,R5
        JH   SKIPIT
        CI   R4,62
-       JNE  ARROW
+       JNE  GARROW
        LI   R0,125
        S    *R1,R0
        JMP  STORE
-ARROW  AI   R0,-53
+GARROW  AI   R0,-53
        LI   R2,2
        XOR  R2,R0
        AI   R0,53
@@ -176,5 +176,5 @@ STORE  MOV  R0,*R1
 SKIPIT INCT R1
        CI   R1,HUD
        JL   TOG
-CLICK  LI   R0,4
+GCLICK  LI   R0,4
        B    @SIGNAL

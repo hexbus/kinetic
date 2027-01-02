@@ -17,7 +17,6 @@
 * Reserved.
 *
 * Kinetic - one F18A engine for every room.
-* Assemble DSK3.GPU with option R. See Host for the TMS9900 side.
 * E/A emits these words for instructions executed only by the GPU.
 GCALL  EQU  >0CA0   F18A call with a symbolic address word
 GRET   EQU  >0C00   F18A return
@@ -65,7 +64,7 @@ THAW   EQU  >1EB6
 LAND   EQU  >1EB8
 PORTAL EQU  >39B0
 ANCHOR EQU  >39B8
-PAGES  EQU  >39BA
+GPAGES  EQU  >39BA
 BRIDGE EQU  >39BC
 WINGS  EQU  >39BE
 WON    EQU  >1EBA
@@ -74,7 +73,7 @@ WHICH  EQU  >1EBE
 HELD   EQU  >1EC0
 PARKX  EQU  >39E0
 PARKY  EQU  >39E2
-INK    EQU  >39E8
+GINK    EQU  >39E8
 PAD    EQU  >39EA
 * One bit per screen in each byte of the 176-byte light map.
 LIGHT  EQU  >1F50
@@ -101,7 +100,6 @@ MAGX   EQU  >39AC
 MAGY   EQU  >39AE
 HINT   EQU  >39C0
 SCENE  EQU  >3A00
-       AORG >2400
 IMAGES EQU  >4000
 * Keep animated patterns below the GPU stack. Host waits for this IDLE
 * before copying room data over the tail of the staging buffer.
@@ -134,7 +132,7 @@ VISIBL MOV  @GATE,R0
        SETO @OPEN
 GATED  EQU  $
        DATA GCALL,MAPINI
-       DATA GCALL,RESET
+       DATA GCALL,GRESET
        LI   R0,>D000
        MOV  R0,@SAT+12
        LI   R0,HUD
@@ -187,7 +185,7 @@ MORTAL MOV  @SLEEP,R0
        MOV  R0,@EVENT
        JMP  TAIL
 PATCH  DATA GCALL,REPAIR
-       DATA GCALL,RESET
+       DATA GCALL,GRESET
        DATA GCALL,SURVEY
        MOV  @REDRAW,R0
        JEQ  TAIL
@@ -218,55 +216,3 @@ TAIL   DATA GCALL,SPRITE
        MOVB R0,@>B000
        JMP  WAIT
 *
-       COPY "DSK3.MOTION"
-       COPY "DSK3.IMPACT"
-       COPY "DSK3.VIDEO"
-READY  EQU  $
-       COPY "DSK3.READY"
-       COPY "DSK3.SPRITES"
-       COPY "DSK3.GEAR"
-       COPY "DSK3.GLASS"
-       COPY "DSK3.BONUS"
-DBGTXT EQU  $
-       COPY "DSK3.DEBUG"
-* Second code region follows both inactive screens.
-       AORG >3E20
-       COPY "DSK3.GREENS"
-* R6 is the start of the slot we just swapped. R2 is its end.
-* Ignore a remembered core on the untouched third board.
-RELOC  MOV  R6,R7
-       AI   R7,-BOARD
-       LI   R1,FIRST
-FIXPTR MOV  *R1,R0
-       JEQ  EMPTY
-       CI   R0,HUD
-       JL   HIDEPT
-       C    R0,R6
-       JL   EMPTY
-       C    R0,R2
-       JHE  EMPTY
-       S    R7,R0
-       JMP  EMPTY
-HIDEPT A    R7,R0
-EMPTY  MOV  R0,*R1+
-       CI   R1,MISS
-       JL   FIXPTR
-       DATA GRET
-*
-RESET  CLR  @HOVER
-       CLR  @LAND
-       MOV  @WHICH,R0
-       JEQ  HOME
-       MOV  @PARKX+4,@PX
-       MOV  @PARKY+4,@PY
-       JMP  STOP
-HOME   MOV  @SPAWN,@PX
-       MOV  @SPAWN+2,@PY
-STOP   EQU  $
-       CLR  @VX
-       CLR  @VY
-       CLR  @LAST
-       CLR  @LOCK
-       DATA GRET
-*
-       END

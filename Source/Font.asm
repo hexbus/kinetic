@@ -16,7 +16,7 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Font data. Included from the game source on DSK3.
+* Font data. Included from MAIN.
        DATA >0000,>0000,>0000,>0000,>1010,>1010,>1000,>1000
        DATA >0000,>0000,>0000,>0000,>0000,>0000,>0000,>0000
        DATA >0000,>0000,>0000,>0000,>0000,>0000,>0000,>0000

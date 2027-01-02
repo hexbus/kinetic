@@ -1,0 +1,286 @@
+KINETIC v0.2.2    Cartridge bank map    (c) 2026 GitHub.com/hexbus
+
+I number the banks in decimal from 00 through 31. Each one is 8192 bytes.
+Select is the TI write address. File is the byte offset in KINETIC8.bin.
+All numbers beginning with > are hexadecimal. Each bank maps to >6000-7FFF.
+The first 64 bytes are HEADER. The contents below follow at >6040.
+
+Bank Select File    Contents
+00   >6000  >00000  TI code, room directory, PSG music, effects and warning font
+01   >6002  >02000  Tile set 01. Rooms 1,5-8
+02   >6004  >04000  Tile set 02. Rooms 2,4,9-10
+03   >6006  >06000  F18A code, ANIM frames and upper F18A code
+04   >6008  >08000  Title and ending graphics, sprites, attributes and palette
+05   >600A  >0A000  Title, finish, 150 menu labels and the Riker finale
+06   >600C  >0C000  Tile set 03. Rooms 3,11-13,126
+07   >600E  >0E000  Tile set 04. Rooms 14-20
+08   >6010  >10000  Tile set 05. Rooms 21-30,121,141,145
+09   >6012  >12000  Tile set 06. Rooms 31-40,123,143
+10   >6014  >14000  Tile set 07. Rooms 41-50
+11   >6016  >16000  Tile set 08. Rooms 51-60,125,136,146
+12   >6018  >18000  Tile set 09. Rooms 61-70,129,133,142
+13   >601A  >1A000  Tile set 10. Rooms 71-80,135,147
+14   >601C  >1C000  Tile set 11. Rooms 81-90,127,131,138,144,149
+15   >601E  >1E000  Tile set 12. Rooms 91-100,130,140,148,150
+16   >6020  >20000  Rooms 1-15 / FIRST LIGHT to DOGLEG
+17   >6022  >22000  Rooms 16-30 / RELAY to ROYAL MINT
+18   >6024  >24000  Rooms 31-45 / MALLET to RATCHET
+19   >6026  >26000  Rooms 46-60 / THE SLUICE to CLOCK TOWER
+20   >6028  >28000  Rooms 61-75 / VIOLET HOUR to TOUCHSTONE
+21   >602A  >2A000  Rooms 76-90 / MORSE to POLAR NIGHT
+22   >602C  >2C000  Rooms 91-105 / STILE AND KEY to DOG WATCH
+23   >602E  >2E000  Rooms 106-120 / QUARRY to BREAKWATER
+24   >6030  >30000  Tile set 13. Rooms 101-110,128,137
+25   >6032  >32000  Tile set 14. Rooms 111-120,122,124,132,134,139
+26   >6034  >34000  Rooms 121-130 Arcturus / STAR FERRY to FARE TRADE
+27   >6036  >36000  Rooms 131-140 Noelle / FIRST SIGHT to FOREVER YOURS
+28   >6038  >38000  Rooms 141-146 Riker / FIRST CONTACT to THE PEGASUS
+29   >603A  >3A000  Rooms 147-150 Riker / TIME SQUARED to ALL GOOD THINGS...
+30   >603C  >3C000  Padding. Full copy of bank 00 in the released ROM
+31   >603E  >3E000  Padding. Full copy of bank 00 in the released ROM
+
+BANK 00   HEADER, HOST, LEVELS, ECHO, RADIO, CODA, CLEAR, NOF18A,
+          WARN, FONT and SOUND. TI startup, controls, music and room data
+          addresses. The rooms themselves are in the banks listed above.
+
+BANK 03   Cartridge addresses             GPU use
+          >6040-7427   5096 bytes          Low code at >2400
+          >7428-743F     24 bytes          Zero fill
+          >7440-7BBF   1920 bytes          ANIM, staged at >3800
+          >7BC0-7D7B    444 bytes          Upper code at >3E20
+          >7D7C-7FFF    644 bytes          Zero fill
+
+Why does ANIM start at >7440?
+
+I know where the copy starts and where the frames have to land.
+The TI copies one block from the cartridge to F18A video RAM.
+The first frame must be the same distance from the start in both.
+
+                         Cartridge ROM           F18A video RAM
+First byte after header  ROMLOW  >6040    --->   GPULOW  >2400
+First animation frame    ANMROM  >7440    --->   BOARD   >3800
+
+In MAIN, $ means the current address. I use it to save ROMLOW after
+HEADER and GPULOW after AORG >2400. BOARD is defined in GPU.
+
+LOWLEN EQU  BOARD-GPULOW     >3800 - >2400 = >1400 bytes
+ANMROM EQU  ROMLOW+LOWLEN    >6040 + >1400 = >7440
+       AORG ANMROM
+
+The assembler does the math. >7440 comes from this game. Other games
+can use different addresses. A new origin outside the cartridge window
+tells mode A to append that code and keep its execution addresses.
+
+GPUSIZ covers 7040 bytes of code, zero fill and animation. The GPU
+moves the frames to >4000 before the room uses >3800. The TI then
+copies the upper code separately from >7BC0 to >3E20.
+
+How much room do I have?
+
+The low code uses 5096 of 5120 bytes. I tried adding 24 bytes and
+it fit exactly. With 26 extra bytes E/A still reported 0000 ERRORS.
+SAVELG stopped before writing the cartridge and told me why.
+
+    BANK 03 - DATA OVERLAP
+    CONFLICT AT >7440
+    EXCEEDS SPACE BY 2 BYTES
+
+I need to free two bytes in the low code. Moving just ANIM would
+put the first frame in the wrong place when the TI copies it.
+
+BANK 05   >6040 title, >6340 finish, >6640 labels, >7900 finale.
+ART       Bank 04 and all 14 tile sets share this layout.
+          >6040-783F patterns, >7840-7E3F sprites, >7E40-7F3F attributes,
+          >7F40-7FBF palette and >7FC0-7FFF zero fill.
+
+Bank  Bytes from OBJECT including HEADER   Zero fill inside bank
+00             7118                        1074
+01             8128                          64
+02             8128                          64
+03             7524                         668
+04             8128                          64
+05             7168                        1024
+06             8128                          64
+07             8128                          64
+08             8128                          64
+09             8128                          64
+10             8128                          64
+11             8128                          64
+12             8128                          64
+13             8128                          64
+14             8128                          64
+15             8128                          64
+16             8096                          96
+17             7744                         448
+18             7744                         448
+19             7744                         448
+20             7744                         448
+21             7744                         448
+22             7744                         448
+23             7744                         448
+24             8128                          64
+25             8128                          64
+26             7296                         896
+27             7296                         896
+28             7360                         832
+29             4928                        3264
+Total        232914                       12846
+
+MAIN emits banks 00-29. Each AORG >6000 starts a new bank.
+That gives me 245760 bytes (240 KiB) before the two spare banks.
+The released ROM repeats all 8192 bytes of bank 00 in BOTH spare banks.
+The complete cartridge is 262144 bytes (256 KiB).
+See Start.txt for SAVELG mode A. BANKMAP is only for reference.
+
+Room   Bank  Address File     Bytes  Art    Name
+Art is the bank number of the tile set used by this room.
+  1    16    >6040   >20040    512    01     FIRST LIGHT
+  2    16    >6240   >20240    864    02     OVER THE SILL
+  3    16    >65A0   >205A0    512    06     UPDRAFT
+  4    16    >67A0   >207A0    512    02     THIN ICE
+  5    16    >69A0   >209A0    512    01     BALLAST
+  6    16    >6BA0   >20BA0    512    01     FOUNDRY
+  7    16    >6DA0   >20DA0    512    01     ELASTIC
+  8    16    >6FA0   >20FA0    512    01     POLARITY
+  9    16    >71A0   >211A0    512    02     LIGHT BEND
+ 10    16    >73A0   >213A0    512    02     CRYSTAL REACTOR
+ 11    16    >75A0   >215A0    512    06     TRANSMISSION
+ 12    16    >77A0   >217A0    512    06     THE SPILLWAY
+ 13    16    >79A0   >219A0    512    06     TIDAL VAULT
+ 14    16    >7BA0   >21BA0    512    07     PONTOON
+ 15    16    >7DA0   >21DA0    512    07     DOGLEG
+ 16    17    >6040   >22040    512    07     RELAY
+ 17    17    >6240   >22240    512    07     SPECTRUM
+ 18    17    >6440   >22440    512    07     INK RUN
+ 19    17    >6640   >22640    512    07     NIGHT WATCH
+ 20    17    >6840   >22840    512    07     DOUBLE SHIFT
+ 21    17    >6A40   >22A40    512    08     FIRST FARE
+ 22    17    >6C40   >22C40    512    08     PIGGY BANK
+ 23    17    >6E40   >22E40    512    08     TURNPIKE
+ 24    17    >7040   >23040    512    08     TIDE POOL
+ 25    17    >7240   >23240    512    08     COLD STORAGE
+ 26    17    >7440   >23440    512    08     THE FERRY
+ 27    17    >7640   >23640    512    08     TOLL PLAZA
+ 28    17    >7840   >23840    512    08     CHANGE
+ 29    17    >7A40   >23A40    512    08     BRIDGE LOAN
+ 30    17    >7C40   >23C40    512    08     ROYAL MINT
+ 31    18    >6040   >24040    512    09     MALLET
+ 32    18    >6240   >24240    512    09     AFTERSHOCK
+ 33    18    >6440   >24440    512    09     BEDROCK
+ 34    18    >6640   >24640    512    09     FUSE
+ 35    18    >6840   >24840    512    09     BLAST DOORS
+ 36    18    >6A40   >24A40    512    09     RED QUARRY
+ 37    18    >6C40   >24C40    512    09     SANDSTONE
+ 38    18    >6E40   >24E40    512    09     PAY DIRT
+ 39    18    >7040   >25040    512    09     FIREBREAK
+ 40    18    >7240   >25240    512    09     CORE SAMPLE
+ 41    18    >7440   >25440    512    10     SLIPSTREAM
+ 42    18    >7640   >25640    512    10     ROUND TRIP
+ 43    18    >7840   >25840    512    10     THE UNDERPASS
+ 44    18    >7A40   >25A40    512    10     CLUTCH
+ 45    18    >7C40   >25C40    512    10     RATCHET
+ 46    19    >6040   >26040    512    10     THE SLUICE
+ 47    19    >6240   >26240    512    10     REVERSE TOLL
+ 48    19    >6440   >26440    512    10     AIRLOCK
+ 49    19    >6640   >26640    512    10     THE STRAITS
+ 50    19    >6840   >26840    512    10     TRAFFIC JAM
+ 51    19    >6A40   >26A40    512    11     TURNSTILE
+ 52    19    >6C40   >26C40    512    11     BRASS RAIL
+ 53    19    >6E40   >26E40    512    11     TWIN AXLES
+ 54    19    >7040   >27040    512    11     BELL WORKS
+ 55    19    >7240   >27240    512    11     ENGINE HOUSE
+ 56    19    >7440   >27440    512    11     COUNTERWEIGHT
+ 57    19    >7640   >27640    512    11     WATER WHEEL
+ 58    19    >7840   >27840    512    11     HAMMER MILL
+ 59    19    >7A40   >27A40    512    11     REVOLVER
+ 60    19    >7C40   >27C40    512    11     CLOCK TOWER
+ 61    20    >6040   >28040    512    12     VIOLET HOUR
+ 62    20    >6240   >28240    512    12     ALTERNATOR
+ 63    20    >6440   >28440    512    12     SEE SAW
+ 64    20    >6640   >28640    512    12     NIGHT TRAIN
+ 65    20    >6840   >28840    512    12     DIVIDEND
+ 66    20    >6A40   >28A40    512    12     THE CISTERN
+ 67    20    >6C40   >28C40    512    12     PHASE MILL
+ 68    20    >6E40   >28E40    512    12     BACK CHANNEL
+ 69    20    >7040   >29040    512    12     TRIP SWITCH
+ 70    20    >7240   >29240    512    12     THE EXCHANGE
+ 71    20    >7440   >29440    512    13     FIREFLY
+ 72    20    >7640   >29640    512    13     TRIPLET
+ 73    20    >7840   >29840    512    13     END CAPS
+ 74    20    >7A40   >29A40    512    13     ELBOW ROOM
+ 75    20    >7C40   >29C40    512    13     TOUCHSTONE
+ 76    21    >6040   >2A040    512    13     MORSE
+ 77    21    >6240   >2A240    512    13     LAMPLIGHTER
+ 78    21    >6440   >2A440    512    13     STAR CHART
+ 79    21    >6640   >2A640    512    13     DEEP GREEN
+ 80    21    >6840   >2A840    512    13     AURORA
+ 81    21    >6A40   >2AA40    512    14     LANTERN
+ 82    21    >6C40   >2AC40    512    14     ECHO CAVE
+ 83    21    >6E40   >2AE40    512    14     PILOT LIGHT
+ 84    21    >7040   >2B040    512    14     OLD TUNNELS
+ 85    21    >7240   >2B240    512    14     FATHOMS
+ 86    21    >7440   >2B440    512    14     PASSING PLACE
+ 87    21    >7640   >2B640    512    14     LOST WAX
+ 88    21    >7840   >2B840    512    14     BLACK BOX
+ 89    21    >7A40   >2BA40    512    14     MOON POOL
+ 90    21    >7C40   >2BC40    512    14     POLAR NIGHT
+ 91    22    >6040   >2C040    512    15     STILE AND KEY
+ 92    22    >6240   >2C240    512    15     PALE FIRE
+ 93    22    >6440   >2C440    512    15     HIGH FINANCE
+ 94    22    >6640   >2C640    512    15     RISING TIDE
+ 95    22    >6840   >2C840    512    15     SHUTTER SPEED
+ 96    22    >6A40   >2CA40    512    15     HOURGLASS
+ 97    22    >6C40   >2CC40    512    15     COAL FACE
+ 98    22    >6E40   >2CE40    512    15     STAR FIELD
+ 99    22    >7040   >2D040    512    15     THE LONG WAY
+100    22    >7240   >2D240    512    15     CENTENARY
+101    22    >7440   >2D440    512    24     GRADIENT
+102    22    >7640   >2D640    512    24     SPILLWAY
+103    22    >7840   >2D840    512    24     HAIRPIN
+104    22    >7A40   >2DA40    512    24     KICK OFF
+105    22    >7C40   >2DC40    512    24     DOG WATCH
+106    23    >6040   >2E040    512    24     QUARRY
+107    23    >6240   >2E240    512    24     FLOW
+108    23    >6440   >2E440    512    24     ELBOW
+109    23    >6640   >2E640    512    24     MANIFOLD
+110    23    >6840   >2E840    512    24     FULL STEAM
+111    23    >6A40   >2EA40    512    25     AFTERGLASS
+112    23    >6C40   >2EC40    512    25     LAST TRAIN
+113    23    >6E40   >2EE40    512    25     SWITCHBACK
+114    23    >7040   >2F040    512    25     RECOIL
+115    23    >7240   >2F240    512    25     CUE BALL
+116    23    >7440   >2F440    512    25     SPLIT
+117    23    >7640   >2F640    512    25     DOGLEG DUO
+118    23    >7840   >2F840    512    25     QUARTET
+119    23    >7A40   >2FA40    512    25     CROSSWINDS
+120    23    >7C40   >2FC40    512    25     BREAKWATER
+121    26    >6040   >34040    864    08     STAR FERRY
+122    26    >63A0   >343A0    512    25     SLALOM
+123    26    >65A0   >345A0    864    09     BORROWED TIME
+124    26    >6900   >34900    512    25     ISLAND HOP
+125    26    >6B00   >34B00    864    11     PINWHEEL
+126    26    >6E60   >34E60    512    06     LIGHT BENDER
+127    26    >7060   >35060    864    14     WICK AND WAX
+128    26    >73C0   >353C0    512    24     BANK SHOT
+129    26    >75C0   >355C0    864    12     UNDERTOW
+130    26    >7920   >35920    864    15     FARE TRADE
+131    27    >6040   >36040    864    14     FIRST SIGHT
+132    27    >63A0   >363A0    512    25     GLASS HEART
+133    27    >65A0   >365A0    864    12     MIXED SIGNALS
+134    27    >6900   >36900    512    25     DOUBLE DATE
+135    27    >6B00   >36B00    864    13     CRUSH
+136    27    >6E60   >36E60    864    11     LONG DISTANCE
+137    27    >71C0   >371C0    512    24     LOVE KNOT
+138    27    >73C0   >373C0    864    14     COLD FEET
+139    27    >7720   >37720    512    25     TRUST FALL
+140    27    >7920   >37920    864    15     FOREVER YOURS
+141    28    >6040   >38040   1216    08     FIRST CONTACT
+142    28    >6500   >38500   1216    12     THE CHASE
+143    28    >69C0   >389C0   1216    09     PARALLELS
+144    28    >6E80   >38E80   1216    14     CLUES
+145    28    >7340   >39340   1216    08     5 OF 10
+146    28    >7800   >39800   1216    11     THE PEGASUS
+147    29    >6040   >3A040   1216    13     TIME SQUARED
+148    29    >6500   >3A500   1216    15     DARMOK
+149    29    >69C0   >3A9C0   1216    14     NAGILUM
+150    29    >6E80   >3AE80   1216    15     ALL GOOD THINGS...

@@ -16,7 +16,7 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Sound data. Included from the game source on DSK3.
+* Sound data. Included from MAIN.
        DATA >001C,>006F,>00D5,>0174,>0294,>02E4,>0335,>03E1
        DATA >0689,>07AB,>07FB,>084B,>0965,>0A09,>FD0F,>9FBF
        DATA >DFFF,>8805,>95AC,>02B8,>CC01,>D9E4,>F609,>8609

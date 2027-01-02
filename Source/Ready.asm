@@ -16,6 +16,6 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Ready data. Included from the game source on DSK3.
+* Ready data. Included from MAIN.
        DATA >0025,>3829,>3400,>2F2E,>2C29,>2E25,>0000,>0000
        DATA >322F,>2C2C,>0034,>2F00,>2732,>2525,>2E00,>1E00

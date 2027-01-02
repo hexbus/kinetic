@@ -119,7 +119,7 @@ SQUARE CI   R0,1
        JLE  SEEN
 DARK   CLR  *R2
        CLR  @32(R2)
-       JMP  ADVANC
+       JMP  GADV
 SEEN   EQU  $
        CI   R3,4
        JNE  DOOR
@@ -131,7 +131,7 @@ DOOR   CI   R3,15
        JNE  MAP
 * Only the original door artwork uses tile 44. Keep the spiral
 * for the other banks where that slot holds a lamp.
-       MOV  @PAGES,R0
+       MOV  @GPAGES,R0
        CI   R0,1
        JNE  MAP
        LI   R3,44
@@ -149,7 +149,7 @@ RAW    SLA  R3,2
        MOV  R0,*R2
        AI   R0,>0202
        MOV  R0,@32(R2)
-ADVANC INC  R8
+GADV INC  R8
        INCT R2
        DEC  R5
        JNE  TILE

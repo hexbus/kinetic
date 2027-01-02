@@ -16,6 +16,6 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Clear data. Included from the game source on DSK3.
+* Clear data. Included from MAIN.
        DATA >0000,>0000,>0000,>0023,>2821,>2D22,>2532,>0023
        DATA >2F2D,>302C,>2534,>2500,>0100,>0000,>0000,>0000

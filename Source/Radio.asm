@@ -16,7 +16,7 @@
 * code written by hexbus are Copyright (c) 2026 GitHub.com/hexbus. All Rights
 * Reserved.
 *
-* Radio data. Included from the game source on DSK3.
+* Radio data. Included from MAIN.
        DATA >0000,>0000,>0000,>0000,>292E,>232F,>2D29,>2E27
        DATA >0033,>2927,>2E21,>2C00,>0000,>0000,>0000,>0000
        DATA >0000,>0032,>2530,>2521,>3400,>2934,>0000,>0026

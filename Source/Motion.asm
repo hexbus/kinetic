@@ -24,13 +24,13 @@ RELAY  MOV  @INPUT,R0
        CLR  @HELD
        DATA GRET
 PRESS  MOV  @HELD,R1
-       JLT  DONE
+       JLT  GDONE
        CI   R0,16
        JNE  TRADE
        INC  R1
        MOV  R1,@HELD
        CI   R1,30
-       JL   DONE
+       JL   GDONE
 TRADE  SETO @HELD
        MOV  @PX,R1
        MOV  @PY,R2
@@ -47,12 +47,12 @@ TRADE  SETO @HELD
        DATA GCALL,INDEX
        AI   R3,BOARD
        C    R3,@PAD
-       JNE  DONE
+       JNE  GDONE
        MOV  @OPEN,R0
-       JNE  DONE
+       JNE  GDONE
        DATA GCALL,UNLOCK
        SETO @REDRAW
-DONE   DATA GRET
+GDONE   DATA GRET
 *
 * Centre cell byte offset. R1=x R2=y. Board has 16 columns.
 INDEX  MOV  R2,R3
@@ -116,9 +116,9 @@ PULL   SRA  R0,9
 DIRECT DATA GCALL,STEER
 DAMP   LI   R0,3
        CI   R4,6
-       JNE  NORMAL
+       JNE  GNORM
        LI   R0,5
-NORMAL MOV  R5,R1
+GNORM MOV  R5,R1
        DATA GCALL,LIMIT
        MOV  R1,@VX
        MOV  R6,R1
@@ -254,7 +254,7 @@ FLOOR  MOV  @WINGS,R0
        SETO @REDRAW
        LI   R0,1
        MOV  R0,@EVENT
-       DEC  @INK
+       DEC  @GINK
        JNE  GROUND
        DATA GCALL,UNLOCK
        DATA GRET
@@ -319,7 +319,7 @@ WARP   MOV  @LAND,R0
        AI   R1,4
 DEST   MOV  *R1+,@PX
        MOV  *R1,@PY
-       MOV  @PAGES,R0
+       MOV  @GPAGES,R0
        JEQ  ARRIVE
 * At the middle board, slot zero holds the west screen and slot
 * one holds the east. Use the lower screen number for either trip.
@@ -339,7 +339,7 @@ WESTWD AI   R6,-352
 SWSIDE MOV  R1,@SIDE
        MOV  R0,@FOG
        CLR  @CENTRE
-       MOV  @PAGES,R0
+       MOV  @GPAGES,R0
        CI   R0,3
        JNE  SLOTSW
        A    R7,@HINT+28
@@ -363,9 +363,9 @@ ARRIVE LI   R0,13
 STEER  EQU  $
        MOV  R7,R0
        ANDI R0,1
-       JEQ  RIGHT
+       JEQ  GRIGHT
        AI   R5,-24
-RIGHT  MOV  R7,R0
+GRIGHT  MOV  R7,R0
        ANDI R0,2
        JEQ  NORTH
        AI   R5,24
