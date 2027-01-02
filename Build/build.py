@@ -247,7 +247,11 @@ directory=words('levels',[0x6000+2*theme_banks[r['tiles']] for r in rooms])
 directory+=words('banks',banks)+words('offset',offsets)+words('pages',[len(d)-512 for d in records])
 (source/'Levels.asm').write_text(header+(f'highsz equ {len(high)}\ngpusiz equ {len(startup)}\nnrooms equ {len(rooms)}\nsiglvl equ {signal_level}\nfinart equ >{0x6040+1536+32*len(rooms):04x}\n'+directory).upper())
 (out/'warn.bin').write_bytes(art.text('         F18A REQUIRED'))
-(out/'font.bin').write_bytes(art.tiles(1)[:512])
+# The stock VDP uses one bit per pixel. Merge all three F18A planes
+# so the darker bottom rows of the shaded letters survive the conversion.
+theme1=art.tiles(1)
+stock_font=bytes(a|b|c for a,b,c in zip(theme1[:512],theme1[2048:2560],theme1[4096:4608]))
+(out/'font.bin').write_bytes(stock_font)
 for name in ['warn','font']:data_file(name)
 host=assemble('host')
 assert len(host)<=8192
@@ -259,7 +263,7 @@ data_file('anim',(out/'anim.bin').read_bytes())
 volumes=[out/('Assets'+str(i)) for i in range(1,4)]
 for volume in volumes:volume.mkdir(exist_ok=True)
 banks=[host.ljust(8192,b'\0')]
-for chunk in [art.tiles(1),art.tiles(2),startup+high,splash,menus,*map(art.tiles,range(3,13))]+packed[:8]+[art.tiles(13),art.tiles(14)]+packed[8:]:
+for chunk in [theme1,art.tiles(2),startup+high,splash,menus,*map(art.tiles,range(3,13))]+packed[:8]+[art.tiles(13),art.tiles(14)]+packed[8:]:
  assert len(chunk)<=8128
  bank=len(banks)
  if bank!=3:

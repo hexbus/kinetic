@@ -31,7 +31,7 @@ I was watching somebody play [OxyD Magnum](https://youtu.be/Y5vDmzpOvLc) and got
 
 ## Want to try it?
 
-[Download KINETIC8.bin (150 rooms)](https://github.com/hexbus/kinetic/releases/download/v0.2.0/KINETIC8.bin) · [Player’s guide](Manuals/Player.pdf) · [Source and objects](https://github.com/hexbus/kinetic/archive/refs/heads/main.zip) · [Build instructions](Start.txt)
+[Download KINETIC8.bin (v0.2.1, 150 rooms)](https://github.com/hexbus/kinetic/releases/download/v0.2.1/KINETIC8.bin) · [Player’s guide](Manuals/Player.pdf) · [Source and objects](https://github.com/hexbus/kinetic/archive/refs/heads/main.zip) · [Build instructions](Start.txt)
 
 Load **KINETIC8.bin** as a non-inverted, bank-switched cartridge. In JS99’er, turn on the F18A. Select **KINETIC** from the TI menu and tap **S** at room 1. You should see **150**. If you see **120**, grab the cartridge above.
 
@@ -67,7 +67,7 @@ Tap **F** on the title screen for the next set. After Riker you’re back at roo
   <img src="Manuals/screens/rift-118.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Room 118, Quartet, with four green marbles controlled by one joystick">
 </p>
 
-In **Manifold** I’ve finally got the pipe connected. In **Quartet** I’ve got four marbles and one joystick. [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.2.0/Kinetic-Rift.mp4).
+In **Manifold** I’ve finally got the pipe connected. In **Quartet** I’ve got four marbles and one joystick. [Watch the ten Rift rooms in JS99’er](https://github.com/hexbus/kinetic/releases/download/v0.2.1/Kinetic-Rift.mp4).
 
 <p align="center">
   <img src="Manuals/screens/room-121.png" width="47%" style="display:inline-block;width:31%;margin:0 6pt" alt="Star Ferry with the purple spiral leading to the other screen">
