@@ -33,6 +33,15 @@ in Build/Output/KINETIC8.bin. It generates the tables, artwork and sounds
 again, so I make my changes in the input files. If you've changed a TI
 object file instead, stick with pack.py.
 
+Commercial cartridge sales
+
+If you're planning to make Kinetic cartridges for sale, I'd appreciate
+it if you'd open an issue on GitHub first and let me know how to reach
+you. Issues are public, so a GitHub handle is fine. This is a courtesy
+request and doesn't change the terms of CPAL 1.0.
+
+https://github.com/hexbus/kinetic/issues/new
+
 Where's the source?
 
 I've included my complete Kinetic source in this archive along with the

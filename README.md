@@ -89,4 +89,8 @@ You’ll need the **32K expansion** if you want to assemble the source on the TI
 
 [Source guide](Manuals/Source.pdf) · [Assembly source](Source) · [Four TI disks](Disks) · [Room maps](Maps)
 
+## Commercial cartridge sales
+
+If you’re planning to make Kinetic cartridges for sale, I’d appreciate it if you’d [open an issue on GitHub](https://github.com/hexbus/kinetic/issues/new?title=Kinetic%20cartridge%20sales) first and let me know how to reach you. Issues are public, so a GitHub handle is fine. This is a courtesy request and doesn’t change the terms of CPAL 1.0.
+
 **(c) 2026 GitHub.com/hexbus** · I’ve released Kinetic under [CPAL 1.0](LICENSE.txt). See Exhibit B for the startup credit.
